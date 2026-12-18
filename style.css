@@ -1,8 +1,8 @@
 :root{
   --milk:#F3F2EE;
   --ink:#2b2a27;
-  --W:max(100vw, 177.7778vh);          /* tile width: 16:9, always covers the viewport */
-  --H:calc(var(--W) * 9 / 16);
+  --W:max(100vw, 160vh);               /* tile = image crop pillar→pillar (1800×1125 = 1.6), always covers the viewport */
+  --H:calc(var(--W) / 1.6);
   --serif:'Cormorant Garamond','Cinzel',Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -19,32 +19,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .track{position:absolute;left:0;display:flex;height:var(--H);will-change:transform;
   top:clamp(calc(100vh - var(--H)), calc(46vh - var(--H) / 2), 0px)}
 .tile{position:relative;flex:0 0 var(--W);width:var(--W);height:var(--H)}
-.tile .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-  pointer-events:none;-webkit-user-drag:none}
-.tile .bg.flip{transform:scaleX(-1)}   /* mirrored tiles => perfectly seamless joins */
+.tile{--ext:5.5556%}                    /* the 2000px frame is wider than the 1800px pillar→pillar tile */
+/* The tile shows the picture from pillar to pillar. Its left edge fades in over the previous
+   tile (cross-fade inside the pillar), so the join is invisible and nothing is mirrored. */
+.tile .bg{position:absolute;top:0;left:calc(var(--ext) * -1);width:111.1111%;height:100%;display:block;
+  pointer-events:none;-webkit-user-drag:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 1%,#000 9%);
+          mask-image:linear-gradient(to right,transparent 1%,#000 9%)}
 
 /* shadows on the grass */
 .sh{position:absolute;aspect-ratio:5/1;pointer-events:none;translate:-50% -50%}
 .sh i{display:block;width:100%;height:100%;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(12,22,6,.62) 0%,rgba(12,22,6,.32) 45%,rgba(12,22,6,0) 72%);
   filter:blur(3px);opacity:.9;transform:scale(1);
-  transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+  transition:transform 2s cubic-bezier(.22,.61,.36,1),opacity 2s cubic-bezier(.22,.61,.36,1)}
 .sh.on i{transform:scale(.8);opacity:.35}
 .sh.dim i{opacity:.8}
 
 /* ghosts */
 .g{position:absolute;inset:0;pointer-events:none;
-  transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+  transition:transform 2s cubic-bezier(.22,.61,.36,1),opacity 1.3s ease}
 .g.on{transform:translateY(-22px)}
 .g.dim{opacity:.5}
 .g .bob{position:absolute;inset:0}
-.g.on .bob{animation:bob 3.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-.35deg)}50%{transform:translateY(-6px) rotate(.35deg)}}
-.g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+.g.on .bob{animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.3deg)}50%{transform:translateY(-7px) rotate(.3deg)}}
+.g img{position:absolute;top:0;left:calc(var(--ext) * -1);width:111.1111%;height:100%;display:block;
   pointer-events:none;-webkit-user-drag:none}
 .num{position:absolute;transform:translate(-50%,-100%);margin-top:-14px;
   font:400 18px/1 var(--serif);letter-spacing:.12em;color:var(--milk);opacity:.85;
-  text-shadow:0 0 6px rgba(0,0,0,.55),0 1px 10px rgba(0,0,0,.4);transition:opacity .5s ease;padding-left:.12em}
+  text-shadow:0 0 6px rgba(0,0,0,.55),0 1px 10px rgba(0,0,0,.4);transition:opacity 1.2s ease;padding-left:.12em}
 .g.on .num{opacity:1}
 
 /* hit columns (25% each) */
@@ -62,7 +66,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mtrack{display:flex;width:max-content;will-change:transform}
 .grp{display:flex;align-items:center;white-space:nowrap}
 .mi{font:400 15px/1 var(--serif);letter-spacing:.14em;color:var(--milk);padding:8px 22px;opacity:.8;
-  text-shadow:0 1px 8px rgba(0,0,0,.5);transition:opacity .45s ease}
+  text-shadow:0 1px 8px rgba(0,0,0,.5);transition:opacity 1s ease}
 .mi.on{opacity:1}
 .mi.dim{opacity:.5}
 .dot{color:var(--milk);opacity:.55;font:400 15px/1 var(--serif)}

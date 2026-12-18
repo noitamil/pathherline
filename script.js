@@ -16,7 +16,9 @@ const BG = 'img/bg-ruins.jpg';
 const FOOT_Y = 0.858;    // where figures touch the grass (fraction of tile height)
 const HEAD_Y = 0.625;    // top of the figures
 const CHEST_Y = 0.74;
-const TILES = 4;         // even number: mirrored pairs => period of 2 tiles
+const TILES = 4;         // the world repeats every tile; the track is shifted by one tile so a left neighbour always exists
+// tile = picture columns 100…1900 (pillar → pillar) of the 2000px frame
+const tx = c => ((c * 2000 - 100) / 1800) * 100;   // frame fraction → % of tile width
 
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -42,11 +44,11 @@ function buildTiles() {
   let html = '';
   for (let k = 0; k < TILES; k++) {
     html += `<div class="tile" data-k="${k}">
-      <img class="bg${k % 2 ? ' flip' : ''}" src="${BG}" alt="" draggable="false">
-      ${PROJECTS.map((p, i) => `<div class="sh" data-i="${i}" style="left:${p.cx * 100}%;top:${FOOT_Y * 100}%;width:${p.shw * 100}%"><i></i></div>`).join('')}
+      <img class="bg" src="${BG}" alt="" draggable="false">
+      ${PROJECTS.map((p, i) => `<div class="sh" data-i="${i}" style="left:${tx(p.cx)}%;top:${FOOT_Y * 100}%;width:${p.shw * 2000 / 18}%"><i></i></div>`).join('')}
       ${PROJECTS.map((p, i) => `<div class="g" data-i="${i}"><div class="bob">
           <img src="${p.src}" alt="" draggable="false">
-          <span class="num" style="left:${p.cx * 100}%;top:${HEAD_Y * 100}%">${p.n}</span>
+          <span class="num" style="left:${tx(p.cx)}%;top:${HEAD_Y * 100}%">${p.n}</span>
         </div></div>`).join('')}
       <div class="cols">${PROJECTS.map((p, i) =>
         `<button class="col" type="button" data-i="${i}" tabindex="${k ? -1 : 0}" aria-label="${p.n} — ${p.name}"></button>`).join('')}
@@ -171,7 +173,8 @@ function edgeTarget() {
  *  Main loop
  * ------------------------------------------------------------------ */
 let last = performance.now();
-function wrapped() { const P = state.W * 2; return ((state.off % P) + P) % P; }
+const hov = { want: -1, since: 0 };
+function wrapped() { const P = state.W; return ((state.off % P) + P) % P; }
 
 function tick(now) {
   requestAnimationFrame(tick);
@@ -184,7 +187,7 @@ function tick(now) {
     state.off += state.vel * dt;
   }
   const w = wrapped();
-  track.style.transform = `translate3d(${-w}px,0,0)`;
+  track.style.transform = `translate3d(${-(w + state.W)}px,0,0)`;
 
   // hover target
   let want = -1;
@@ -195,7 +198,8 @@ function tick(now) {
       want = Math.min(3, Math.floor(u * 4));
     }
   } else want = state.active;
-  setActive(want);
+  if (want !== hov.want) { hov.want = want; hov.since = now; }
+  if (state.busy || want === -1 || now - hov.since > 110) setActive(want);
 
   // marquee
   const target = state.overMarquee ? 0 : 1;
@@ -222,61 +226,100 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
   return mix(mix(h(i),h(i+vec2(1.0,0.0)),f.x),mix(h(i+vec2(0.0,1.0)),h(i+vec2(1.0,1.0)),f.x),f.y);}
 `;
+const FOLDS = `
+float ridge(vec2 p){ return 1.0 - abs(2.0 * n(p) - 1.0); }
+// fabric height: pleats fanning out from the "head" point above the sheet + irregular ridges
+float H(vec2 q, float seed, float fq, float t){
+  vec2 d = q - vec2(0.0, 0.62);
+  float L = length(d);
+  float a = atan(d.x, -d.y);
+  float warp = n(vec2(a * 2.5 + seed, L * 3.0 - t * 0.25));
+  float pl = sin(a * (14.0 * fq) + warp * 4.0 + seed) * smoothstep(0.05, 0.6, L - 0.1);
+  vec2 w = q + 0.22 * vec2(n(q * 2.0 + seed), n(q * 2.0 - seed));
+  float rg = ridge(w * 3.0 * fq + seed + t * 0.1) * 0.65 + ridge(w * 6.2 * fq - seed) * 0.35;
+  return pl * 0.6 + (rg * 2.0 - 1.1) * 0.5;
+}
+`;
 const VERT = `
-uniform float uP, uTime, uSeed, uScaleMul;
+uniform float uP, uTime, uSeed, uScaleMul, uShadow;
 uniform vec3 uOrigin;
 uniform vec2 uStart;
-varying vec3 vW; varying vec2 vQ; varying float vFold;
+varying vec3 vW; varying vec2 vQ; varying float vFold; varying vec3 vN;
 ${NOISE}
-void main(){
-  vec2 q = position.xy;
+${FOLDS}
+vec3 P(vec2 q){
   float r = length(q) * 2.0;
-  vec2 dir = normalize(q + vec2(1e-5));
   float e = uP * uP * (3.0 - 2.0 * uP);
-  float grow = pow(uP, 0.7);
+  float grow = pow(uP, 0.65);
   vec2 size = mix(uStart, vec2(4.3) * uScaleMul, grow);
   vec2 p = q * size;
 
-  // soft, organic pleats: ridged noise warped by a slow swirl, plus a few long radial drapes
-  vec2 w = q + 0.25 * vec2(n(q * 2.0 + uSeed), n(q * 2.0 - uSeed)) ;
-  float r1 = 1.0 - abs(2.0 * n(w * 3.1 + uSeed + uTime * 0.15) - 1.0);
-  float r2 = 1.0 - abs(2.0 * n(w * 6.3 - uSeed - uTime * 0.2) - 1.0);
-  float drape = sin(atan(dir.y, dir.x) * 3.0 + n(dir * 1.3 + uSeed) * 4.0) * smoothstep(0.1, 0.5, r);
-  float folds = (r1 * 0.65 + r2 * 0.35) * 2.0 - 1.1 + drape * 0.6;
-  float amp = 0.15 * smoothstep(0.02, 0.35, uP) * (0.35 + r);
+  float folds = H(q, uSeed, 1.0, uTime);
+  float amp = 0.2 * smoothstep(0.02, 0.3, uP) * (0.35 + r);
+  float rip = sin(r * 7.5 - uP * 13.0 + uSeed) * exp(-r * 0.9) * (1.0 - 0.55 * uP);   // shaken open
 
   float z = pow(e, 1.15) * 4.45;                       // flies at the camera
-  z -= pow(r, 1.5) * 0.95 * (0.4 + 0.6 * uP);          // edges trail: dome / billow
-  z += folds * amp;
-  p += (vec2(n(q * 3.0 + uTime * 0.5 + uSeed), n(q * 3.0 - uTime * 0.4 + uSeed)) - 0.5) * 0.22 * uP;
+  z -= pow(r, 1.5) * 0.95 * (0.4 + 0.6 * uP);          // edges trail: billow
+  z += folds * amp + rip * amp * 1.2;
+
+  float tw = (1.0 - uP) * 0.5 * sin(uSeed);            // slow twist while unfurling
+  p = mat2(cos(tw), -sin(tw), sin(tw), cos(tw)) * p;
+  p += (vec2(n(q * 3.0 + uTime * 0.5 + uSeed), n(q * 3.0 - uTime * 0.4 + uSeed)) - 0.5) * 0.2 * uP;
 
   vec2 o = uOrigin.xy * (1.0 - pow(uP, 1.2));          // drifts to screen centre
+  o.x += sin(uP * 3.14159) * 0.28 * sin(uSeed * 2.0);  // gentle sideways swing
   vec3 pos = vec3(o + p, z);
-  vW = pos; vQ = q; vFold = folds;
+  if (uShadow > 0.5) pos += vec3(0.06, -0.09, -0.12) * (0.3 + uP);   // cast shadow sits behind
+  return pos;
+}
+void main(){
+  vec2 q = position.xy;
+  vec3 pos = P(q);
+  const float d = 0.004;
+  vec3 N = normalize(cross(P(q + vec2(d, 0.0)) - pos, P(q + vec2(0.0, d)) - pos));   // smooth normal
+  vN = N.z < 0.0 ? -N : N;
+  vW = pos; vQ = q; vFold = H(q, uSeed, 1.0, uTime);
   gl_Position = projectionMatrix * viewMatrix * vec4(pos, 1.0);
 }`;
 const FRAG = `
-uniform float uP, uTime, uSeed, uFlat;
-varying vec3 vW; varying vec2 vQ; varying float vFold;
+uniform float uP, uTime, uSeed, uFlat, uShadow;
+varying vec3 vW; varying vec2 vQ; varying float vFold; varying vec3 vN;
 ${NOISE}
+${FOLDS}
 void main(){
-  vec3 N = normalize(cross(dFdx(vW), dFdy(vW)));
-  if (N.z < 0.0) N = -N;
-  vec3 L = normalize(vec3(-0.45, 0.65, 0.62));
-  float shade = smoothstep(-0.2, 0.95, dot(N, L));
-  float contrast = 0.6 * smoothstep(0.0, 0.3, uP);
+  vec2 sq = vec2(vQ.x * 1.1, vQ.y);
+  float d2 = pow(pow(abs(sq.x), 3.0) + pow(abs(sq.y), 3.0), 1.0 / 3.0) * 2.0;   // soft square
+  float edge = 1.0 + (n(normalize(vQ + vec2(1e-5)) * 2.5 + uSeed + uTime * 0.5) - 0.5) * 0.45;
+  edge = mix(edge, 2.4, smoothstep(0.5, 0.88, uP));
+  float fade = smoothstep(0.0, 0.14, uP);
+
+  if (uShadow > 0.5) {                                  // soft shadow the sheet throws on the scene
+    float a = 1.0 - smoothstep(edge - 0.5, edge + 0.05, d2);
+    gl_FragColor = vec4(0.05, 0.06, 0.04, a * 0.36 * fade * (1.0 - uFlat));
+    return;
+  }
+
+  float contrast = 0.9 * smoothstep(0.0, 0.25, uP);
+  // fine per-pixel pleats (bump mapping) on top of the smooth geometry
+  const float eps = 0.004;
+  float h0 = H(vQ, uSeed, 2.2, uTime);
+  float hx = H(vQ + vec2(eps, 0.0), uSeed, 2.2, uTime);
+  float hy = H(vQ + vec2(0.0, eps), uSeed, 2.2, uTime);
+  vec3 bump = vec3((h0 - hx) / eps, (h0 - hy) / eps, 0.0) * 0.0042;
+
+  vec3 N = normalize(normalize(vN) + bump * contrast);
+  vec3 L = normalize(vec3(-0.5, 0.62, 0.6));
+  float lit = dot(N, L);
+  float shade = smoothstep(-0.3, 0.9, lit);
   float s = mix(1.0, shade, contrast);
   vec3 base = vec3(0.953, 0.949, 0.933);
-  vec3 dark = vec3(0.64, 0.63, 0.61);
-  vec3 col = mix(dark, base, s);
-  col *= 1.0 - 0.05 * (0.5 + 0.5 * vFold) * contrast;
+  vec3 dark = vec3(0.66, 0.645, 0.62);
+  vec3 col = mix(dark, base, pow(s, 0.9));
+  float rim = smoothstep(0.55, 1.0, d2 / max(edge, 0.001));      // light bleeding through the thin rim
+  col = mix(col, vec3(0.99, 0.985, 0.97), rim * 0.5 * (1.0 - uFlat));
   col = mix(col, base, uFlat);
 
-  float d2 = length(vQ * vec2(1.15, 1.0)) * 2.0;
-  float edge = 1.0 + (n(normalize(vQ + vec2(1e-5)) * 2.0 + uSeed + uTime * 0.5) - 0.5) * 0.4;
-  edge = mix(edge, 2.4, smoothstep(0.5, 0.88, uP));
-  float a = 1.0 - smoothstep(edge - 0.08, edge, d2);
-  a *= smoothstep(0.0, 0.14, uP);
+  float a = (1.0 - smoothstep(edge - 0.07, edge, d2)) * fade;
   gl_FragColor = vec4(col, a);
 }`;
 
@@ -288,20 +331,20 @@ function initGL() {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 30);
     camera.position.z = 5;
-    const geo = new THREE.PlaneGeometry(1, 1, 90, 90);
-    const mk = (seed, mul, order) => {
+    const geo = new THREE.PlaneGeometry(1, 1, 140, 140);
+    const mk = (seed, mul, order, shadow = false) => {
       const mat = new THREE.ShaderMaterial({
         vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide,
         uniforms: {
           uP: { value: 0 }, uTime: { value: 0 }, uSeed: { value: seed }, uFlat: { value: 0 },
-          uScaleMul: { value: mul }, uOrigin: { value: new THREE.Vector3() }, uStart: { value: new THREE.Vector2(0.3, 0.5) },
+          uScaleMul: { value: mul }, uShadow: { value: shadow ? 1 : 0 }, uOrigin: { value: new THREE.Vector3() }, uStart: { value: new THREE.Vector2(0.3, 0.5) },
         },
       });
       const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = order; scene.add(m); return m;
     };
-    const back = mk(4.1, 0.9, 0), front = mk(1.7, 1.0, 1);
+    const back = mk(4.1, 0.9, 1), front = mk(1.7, 1.0, 2), shade = mk(1.7, 1.0, 0, true);
     const api = {
-      renderer, camera, meshes: [back, front],
+      renderer, camera, meshes: [back, front, shade],
       resize() {
         renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
         renderer.setSize(innerWidth, innerHeight, false);
@@ -311,14 +354,15 @@ function initGL() {
       render(p, flat, time) {
         back.material.uniforms.uP.value = clamp((p - 0.1) / 0.9, 0, 1);
         front.material.uniforms.uP.value = p;
-        for (const m of [back, front]) { m.material.uniforms.uFlat.value = flat; m.material.uniforms.uTime.value = time; }
+        shade.material.uniforms.uP.value = p;
+        for (const m of [back, front, shade]) { m.material.uniforms.uFlat.value = flat; m.material.uniforms.uTime.value = time; }
         renderer.render(scene, camera);
       },
       setOrigin(sx, sy, gw, gh) {
         const hh = api.halfH, hw = hh * (innerWidth / innerHeight);
         const x = (sx / innerWidth * 2 - 1) * hw, y = -(sy / innerHeight * 2 - 1) * hh;
         const w = gw / innerHeight * 2 * hh, h = gh / innerHeight * 2 * hh;
-        for (const m of [back, front]) {
+        for (const m of [back, front, shade]) {
           m.material.uniforms.uOrigin.value.set(x, y, 0);
           m.material.uniforms.uStart.value.set(w * 0.8, h * 0.7);
         }
@@ -383,25 +427,28 @@ function enter(i, ghostImg) {
   const g = ghostImg.closest('.g'); g.style.transition = 'none'; g.style.visibility = 'hidden';
 
   const tl = gsap.timeline({ onComplete: () => showPage(i, clone, g) });
-  const stageOrigin = `${gx}px ${chest}px`;
-  gsap.set(stage, { transformOrigin: stageOrigin });
-  tl.to(stage, { scale: 1.14, duration: 0.95, ease: 'power2.in' }, 0)
-    .to([marquee], { opacity: 0, duration: 0.3 }, 0)
-    .to(clone, { scale: 3.6, x: (state.vw / 2 - gx) * 0.5, y: (state.vh / 2 - chest) * 0.35,
-      duration: 0.62, ease: 'power3.in' }, 0);
+  gsap.set(stage, { transformOrigin: `${gx}px ${chest}px` });
+  // the world leans in, the figure surges forward, the other things step aside
+  tl.to(stage, { scale: 1.22, duration: 1.2, ease: 'power2.in' }, 0)
+    .to(marquee, { opacity: 0, y: 10, duration: 0.4, ease: 'power1.out' }, 0)
+    .to(clone, { scale: 3.2, x: (state.vw / 2 - gx) * 0.45, y: (state.vh / 2 - chest) * 0.3,
+      duration: 0.8, ease: 'power3.in' }, 0)
+    .to(clone, { opacity: 0, duration: 0.25, ease: 'none' }, 0.6);
 
   if (gl) {
-    gl.setOrigin(gx, top + gh * 0.45, gh * 0.55, gh);
+    gl.setOrigin(gx, top + gh * 0.2, gh * 0.55, gh * 0.9);
     glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
     const u = { p: 0, flat: 0 }, t0 = performance.now();
     const draw = () => gl.render(u.p, u.flat, (performance.now() - t0) / 1000);
-    tl.to(u, { p: 1, duration: 0.75, ease: 'power2.in', onUpdate: draw }, 0.1)
-      .to(u, { flat: 1, duration: 0.3, ease: 'power1.in', onUpdate: draw }, 0.55);
+    draw();
+    // 0.9s of unfurling (folds stay visible while it covers the screen) …
+    tl.to(u, { p: 1, duration: 0.9, ease: 'power1.in', onUpdate: draw }, 0.05)
+    // … then the folds relax and the sheet melts into the milk-white page
+      .to(u, { flat: 1, duration: 0.6, ease: 'sine.inOut', onUpdate: draw }, 0.85);
   } else {
-    // fallback: expanding milk-white disc
     gsap.set(veil, { clipPath: `circle(0px at ${gx}px ${chest}px)`, opacity: 1 });
     tl.to(veil, { clipPath: `circle(${Math.hypot(state.vw, state.vh)}px at ${gx}px ${chest}px)`,
-      duration: 0.75, ease: 'power2.in' }, 0.1);
+      duration: 0.9, ease: 'power2.in' }, 0.05);
   }
 }
 
