@@ -122,9 +122,9 @@ void main(){
       const END = 5.2;                         // slower, calmer dispersal
       const fade = (targets, vars, at) => tl.to(targets, vars, at);
 
-      // 0–1.9  PA TH simply stays, readable in the drifting fog
-      // 1.9–2.5  it dissolves back into the haze, for good
-      fade(pairs, { opacity: 0, filter: 'blur(10px)', duration: 0.6, ease: 'power2.in' }, 1.9);
+      // 0–2.3  PATH simply stays, readable in the drifting fog
+      // 2.3  it dissolves into the haze together with the fog parting, for good
+      fade(pairs, { opacity: 0, filter: 'blur(10px)', duration: 1.8, ease: 'sine.inOut' }, 2.3);   // same moment the fog starts to part
       // 2.3–3.6  fog parts, picture sharpens, figures materialise
       fade(bg, { filter: 'blur(0px)', duration: END - 2.3, ease: 'sine.inOut' }, 2.3);
       fade(fog, { density: 0.0, clear: 1, duration: END - 2.3, ease: 'sine.inOut' }, 2.3);   // fog parts to both sides
