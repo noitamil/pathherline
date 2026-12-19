@@ -54,8 +54,7 @@ void main(){
       <canvas class="pi-fog"></canvas>
       <div class="pi-fog-fb"></div>
       <div class="pi-frame pi-titleframe"><div class="pi-title">
-        <div class="pi-pair pa"><span>P</span><span>A</span></div>
-        <div class="pi-pair th"><span>T</span><span>H</span></div>
+        <div class="pi-pair path"><span>P</span><span>A</span><span>T</span><span>H</span></div>
       </div></div>
       <button class="pi-replay" type="button">replay intro</button>`;
     root.appendChild(el);

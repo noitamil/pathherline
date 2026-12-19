@@ -32,8 +32,7 @@ html,body{height:100%;margin:0;background:#d9dad5;overflow:hidden}
 .pi-pair{position:absolute;top:50.2%;display:flex;gap:.58em;transform:translate(-50%,-50%);
   font:300 calc(var(--fh) * .105)/1 'Cormorant Garamond','Cinzel',Georgia,serif;
   color:var(--milk);text-shadow:0 0 28px rgba(40,44,38,.25);opacity:0;will-change:opacity,filter}
-.pi-pair.pa{left:38.6%}
-.pi-pair.th{left:60.9%}
+.pi-pair.path{left:50%}          /* PATH written as one word, centred on the middle pillar */
 
 .pi-replay{position:fixed;right:16px;bottom:14px;z-index:5;font:300 12px/1 'Cormorant Garamond',Georgia,serif;
   letter-spacing:.14em;color:#F3F2EE;background:none;border:0;cursor:pointer;opacity:.28;padding:8px;
