@@ -156,10 +156,26 @@ stage.addEventListener('wheel', e => {
 track.addEventListener('click', e => {
   const col = e.target.closest('.col');
   if (!col || state.moved > 6 || state.busy) return;
-  const i = +col.dataset.i;
+  const i = zoneAt(e.clientX, e.clientY);
+  if (i < 0 || i !== +col.dataset.i) return;
   const ghost = col.closest('.tile').querySelector(`.g[data-i="${i}"] img`);
   enter(i, ghost);
 });
+
+/* hit zone: only the figure itself and a little space around it (not the whole arch) */
+const ZONE = { hw: 0.052, top: 0.555, bot: 0.885 };       // half-width as frame fraction, vertical range as frame fractions
+function zoneAt(px, py) {
+  const W = state.W, H = W / 1.6, w = wrapped();
+  const top = track.getBoundingClientRect().top;
+  const y = (py - top) / H;
+  if (y < ZONE.top || y > ZONE.bot) return -1;
+  const pos = (((px + w) % W) + W) % W;
+  for (let i = 0; i < PROJECTS.length; i++) {
+    const c = tx(PROJECTS[i].cx) / 100 * W, hw = ZONE.hw * 2000 / 1800 * W;
+    if (Math.min(Math.abs(pos - c), Math.abs(pos - c - W), Math.abs(pos - c + W)) <= hw) return i;
+  }
+  return -1;
+}
 
 /* edge-scroll speed target (px/s) */
 function edgeTarget() {
@@ -196,10 +212,10 @@ function tick(now) {
   if (!state.busy) {
     if (state.mHover >= 0) want = state.mHover;
     else if (!state.overMarquee && pointer.inside && !state.dragging) {
-      const u = (((pointer.x + w) % state.W) + state.W) % state.W / state.W;
-      want = Math.min(3, Math.floor(u * 4));
+      want = zoneAt(pointer.x, pointer.y);
     }
   } else want = state.active;
+  track.style.cursor = (!state.busy && state.mHover < 0 && want >= 0) ? 'pointer' : '';
   if (want !== hov.want) { hov.want = want; hov.since = now; }
   if (state.busy || want === -1 || now - hov.since > 110) setActive(want);
 

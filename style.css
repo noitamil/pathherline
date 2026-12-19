@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* hit columns (25% each) */
 .cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.col{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.col{cursor:inherit;-webkit-tap-highlight-color:transparent;outline:none}
 .col:focus-visible{background:rgba(243,242,238,.08)}
 
 .vignette{position:absolute;left:0;right:0;bottom:0;height:24vh;pointer-events:none;
