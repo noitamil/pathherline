@@ -113,7 +113,7 @@ void main(){
       gsap.set(bg, { filter: 'blur(8px)', scale: 1.0 });
       gsap.set(ghosts, { opacity: 0, filter: 'blur(16px)', y: 12 });
       gsap.set(shadows, { opacity: 0, scale: 0.9 });
-      gsap.set(pairs, { opacity: 0, filter: 'blur(8px)' });
+      gsap.set(pairs, { opacity: 1, filter: 'blur(0px)' });   // PA TH is there from the very first frame
       fog.density = 0.9; fog.clear = 0; fog.residual = 0.1;
     }
     function play() {
@@ -123,10 +123,7 @@ void main(){
       const END = 5.2;                         // slower, calmer dispersal
       const fade = (targets, vars, at) => tl.to(targets, vars, at);
 
-      // 0.4–1.3  PA TH develops through the thick fog (like photo paper)
-      fade(pairs[0], { opacity: 1, filter: 'blur(0px)', duration: 0.9, ease: 'power2.out' }, 0.4);
-      fade(pairs[1], { opacity: 1, filter: 'blur(0px)', duration: 0.9, ease: 'power2.out' }, 0.5);
-      // 1.3–1.9  silence
+      // 0–1.9  PA TH simply stays, readable in the drifting fog
       // 1.9–2.5  it dissolves back into the haze, for good
       fade(pairs, { opacity: 0, filter: 'blur(10px)', duration: 0.6, ease: 'power2.in' }, 1.9);
       // 2.3–3.6  fog parts, picture sharpens, figures materialise
