@@ -164,14 +164,15 @@ track.addEventListener('click', e => {
 
 /* hit zone: only the figure itself and a little space around it (not the whole arch) */
 const ZONE = { hw: 0.052, top: 0.555, bot: 0.885 };       // half-width as frame fraction, vertical range as frame fractions
-function zoneAt(px, py) {
+function zoneAt(px, py, stay = -1) {   // `stay`: the figure already active keeps a slightly wider zone (no flicker at the edge)
   const W = state.W, H = W / 1.6, w = wrapped();
   const top = track.getBoundingClientRect().top;
   const y = (py - top) / H;
-  if (y < ZONE.top || y > ZONE.bot) return -1;
+  const m = stay >= 0 ? 0.05 : 0;
+  if (y < ZONE.top - m || y > ZONE.bot + m) return -1;
   const pos = (((px + w) % W) + W) % W;
   for (let i = 0; i < PROJECTS.length; i++) {
-    const c = tx(PROJECTS[i].cx) / 100 * W, hw = ZONE.hw * 2000 / 1800 * W;
+    const c = tx(PROJECTS[i].cx) / 100 * W, hw = ZONE.hw * (i === stay ? 1.4 : 1) * 2000 / 1800 * W;
     if (Math.min(Math.abs(pos - c), Math.abs(pos - c - W), Math.abs(pos - c + W)) <= hw) return i;
   }
   return -1;
@@ -212,7 +213,7 @@ function tick(now) {
   if (!state.busy) {
     if (state.mHover >= 0) want = state.mHover;
     else if (!state.overMarquee && pointer.inside && !state.dragging) {
-      want = zoneAt(pointer.x, pointer.y);
+      want = zoneAt(pointer.x, pointer.y, state.active);
     }
   } else want = state.active;
   track.style.cursor = (!state.busy && state.mHover < 0 && want >= 0) ? 'pointer' : '';
