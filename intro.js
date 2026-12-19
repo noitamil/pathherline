@@ -150,7 +150,7 @@ void main(){
       removeEventListener('pointermove', onMove);
     }
     function arm() { sx = sy = null; removeEventListener('pointermove', onMove); addEventListener('pointermove', onMove, { passive: true }); }
-    arm();
+    play();
     $('.pi-replay').addEventListener('click', play);
 
     return {
