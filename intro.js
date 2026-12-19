@@ -131,13 +131,14 @@ void main(){
       // 2.3–3.6  fog parts, picture sharpens, figures materialise
       fade(bg, { filter: 'blur(0px)', duration: 1.3, ease: 'power2.inOut' }, 2.3);
       fade(fog, { density: 0.0, clear: 1, duration: 1.3, ease: 'power2.inOut' }, 2.3);
-      const ghostIn = (i, at) => {
-        fade(ghosts[i], { opacity: 1, filter: 'blur(0px)', y: 0, duration: 1.05, ease: 'power2.out' }, at);
-        fade(shadows[i], { opacity: 1, scale: 1, duration: 1.05, ease: 'power2.out' }, at);
+      const ghostIn = (i, at) => {          // every figure lands exactly at 3.6s
+        const d = 3.6 - at;
+        fade(ghosts[i], { opacity: 1, filter: 'blur(0px)', y: 0, duration: d, ease: 'power2.out' }, at);
+        fade(shadows[i], { opacity: 1, scale: 1, duration: d, ease: 'power2.out' }, at);
       };
       ghostIn(1, 2.45); ghostIn(2, 2.45);    // II and III first (centre) …
       ghostIn(0, 2.60); ghostIn(3, 2.60);    // … then I and IV, 0.15s later
-      tl.add(() => {}, 3.6);                 // final: onComplete fires at 3.6s
+      // onComplete fires when the timeline ends, at 3.6s
       return tl;
     }
     play();
