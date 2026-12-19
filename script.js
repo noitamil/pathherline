@@ -26,6 +26,8 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const hero = $('#hero'), stage = $('#stage'), track = $('#track');
 const marquee = $('#marquee'), mtrack = $('#mtrack');
 const page = $('#page'), glCanvas = $('#gl'), veil = $('#veil');
+const bhEl = $('#bh'), bhScroll = $('#bhScroll'), bhBack = $('#bhBack');
+if (window.BH_LOGO) $('#bhLogo').src = window.BH_LOGO.src;
 
 const state = {
   off: 0, vel: 0,                 // camera offset (px) and its velocity
@@ -241,7 +243,7 @@ float H(vec2 q, float seed, float fq, float t){
 }
 `;
 const VERT = `
-uniform float uP, uTime, uSeed, uScaleMul, uShadow;
+uniform float uP, uTime, uSeed, uScaleMul, uShadow, uFlat;
 uniform vec3 uOrigin;
 uniform vec2 uStart;
 varying vec3 vW; varying vec2 vQ; varying float vFold; varying vec3 vN;
@@ -255,16 +257,17 @@ vec3 P(vec2 q){
   vec2 p = q * size;
 
   float folds = H(q, uSeed, 1.0, uTime);
-  float amp = 0.2 * smoothstep(0.02, 0.3, uP) * (0.35 + r);
+  float calm = 1.0 - uFlat;                              // geometry settles when the sheet relaxes
+  float amp = 0.2 * smoothstep(0.02, 0.3, uP) * (0.35 + r) * calm;
   float rip = sin(r * 7.5 - uP * 13.0 + uSeed) * exp(-r * 0.9) * (1.0 - 0.55 * uP);   // shaken open
 
   float z = pow(e, 1.15) * 4.45;                       // flies at the camera
-  z -= pow(r, 1.5) * 0.95 * (0.4 + 0.6 * uP);          // edges trail: billow
+  z -= pow(r, 1.5) * 0.95 * (0.4 + 0.6 * uP) * calm;   // edges trail: billow
   z += folds * amp + rip * amp * 1.2;
 
-  float tw = (1.0 - uP) * 0.5 * sin(uSeed);            // slow twist while unfurling
+  float tw = (1.0 - uP) * 0.5 * sin(uSeed) * calm;     // slow twist while unfurling
   p = mat2(cos(tw), -sin(tw), sin(tw), cos(tw)) * p;
-  p += (vec2(n(q * 3.0 + uTime * 0.5 + uSeed), n(q * 3.0 - uTime * 0.4 + uSeed)) - 0.5) * 0.2 * uP;
+  p += (vec2(n(q * 3.0 + uTime * 0.5 + uSeed), n(q * 3.0 - uTime * 0.4 + uSeed)) - 0.5) * 0.2 * uP * calm;
 
   vec2 o = uOrigin.xy * (1.0 - pow(uP, 1.2));          // drifts to screen centre
   o.x += sin(uP * 3.14159) * 0.28 * sin(uSeed * 2.0);  // gentle sideways swing
@@ -281,8 +284,23 @@ void main(){
   vW = pos; vQ = q; vFold = H(q, uSeed, 1.0, uTime);
   gl_Position = projectionMatrix * viewMatrix * vec4(pos, 1.0);
 }`;
+// the 'by herline' print on the back of the cloth: same vertex shader, so it folds and billows with the sheet
+const FRAG_LOGO = `
+uniform float uP, uFlat, uLogoA, uInv, uScaleMul;
+uniform vec2 uStart; uniform vec4 uLogo; uniform sampler2D uTex;
+varying vec2 vQ; varying vec3 vN;
+void main(){
+  vec2 size = mix(uStart, vec2(4.3) * uScaleMul, pow(uP, 0.65));
+  vec2 uv = (vQ * size - uLogo.zw) / uLogo.xy + 0.5;
+  if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) discard;
+  float a = texture2D(uTex, uv).a * uLogoA;
+  vec3 ink = mix(vec3(0.035), vec3(1.0), uInv);
+  float lit = dot(normalize(vN), normalize(vec3(-0.5, 0.62, 0.6)));
+  ink *= mix(0.8 + 0.4 * smoothstep(-0.3, 0.9, lit), 1.0, uFlat) * (1.0 - uInv) + uInv;   // faint fold shading on the print
+  gl_FragColor = vec4(ink, a);
+}`;
 const FRAG = `
-uniform float uP, uTime, uSeed, uFlat, uShadow;
+uniform float uP, uTime, uSeed, uFlat, uShadow, uWhite, uInv;
 varying vec3 vW; varying vec2 vQ; varying float vFold; varying vec3 vN;
 ${NOISE}
 ${FOLDS}
@@ -312,12 +330,13 @@ void main(){
   float lit = dot(N, L);
   float shade = smoothstep(-0.3, 0.9, lit);
   float s = mix(1.0, shade, contrast);
-  vec3 base = vec3(0.953, 0.949, 0.933);
+  vec3 base = mix(vec3(0.953, 0.949, 0.933), vec3(1.0), uWhite);
   vec3 dark = vec3(0.66, 0.645, 0.62);
   vec3 col = mix(dark, base, pow(s, 0.9));
   float rim = smoothstep(0.55, 1.0, d2 / max(edge, 0.001));      // light bleeding through the thin rim
   col = mix(col, vec3(0.99, 0.985, 0.97), rim * 0.5 * (1.0 - uFlat));
   col = mix(col, base, uFlat);
+  col = mix(col, vec3(0.0), uInv);                               // polarity flip: milk/white -> black
 
   float a = (1.0 - smoothstep(edge - 0.07, edge, d2)) * fade;
   gl_FragColor = vec4(col, a);
@@ -332,19 +351,24 @@ function initGL() {
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 30);
     camera.position.z = 5;
     const geo = new THREE.PlaneGeometry(1, 1, 140, 140);
-    const mk = (seed, mul, order, shadow = false) => {
+    const tex = window.BH_LOGO ? new THREE.TextureLoader().load(window.BH_LOGO.src) : null;
+    if (tex) tex.anisotropy = 4;
+    const mk = (seed, mul, order, shadow = false, frag = FRAG) => {
       const mat = new THREE.ShaderMaterial({
-        vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+        vertexShader: VERT, fragmentShader: frag, transparent: true, depthWrite: false, side: THREE.DoubleSide,
         uniforms: {
           uP: { value: 0 }, uTime: { value: 0 }, uSeed: { value: seed }, uFlat: { value: 0 },
-          uScaleMul: { value: mul }, uShadow: { value: shadow ? 1 : 0 }, uOrigin: { value: new THREE.Vector3() }, uStart: { value: new THREE.Vector2(0.3, 0.5) },
+          uScaleMul: { value: mul }, uShadow: { value: shadow ? 1 : 0 }, uWhite: { value: 0 }, uInv: { value: 0 }, uLogoA: { value: 0 },
+          uLogo: { value: new THREE.Vector4(0.2, 0.06, 0, 0) }, uTex: { value: tex }, uOrigin: { value: new THREE.Vector3() }, uStart: { value: new THREE.Vector2(0.3, 0.5) },
         },
       });
       const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = order; scene.add(m); return m;
     };
     const back = mk(4.1, 0.9, 1), front = mk(1.7, 1.0, 2), shade = mk(1.7, 1.0, 0, true);
+    const logo = mk(1.7, 1.0, 3, false, FRAG_LOGO); logo.visible = false;
+    const all = [back, front, shade, logo];
     const api = {
-      renderer, camera, meshes: [back, front, shade],
+      renderer, camera, meshes: all, fx: { white: 0, inv: 0, logoA: 0, logo: false },
       resize() {
         renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
         renderer.setSize(innerWidth, innerHeight, false);
@@ -354,15 +378,26 @@ function initGL() {
       render(p, flat, time) {
         back.material.uniforms.uP.value = clamp((p - 0.1) / 0.9, 0, 1);
         front.material.uniforms.uP.value = p;
-        shade.material.uniforms.uP.value = p;
-        for (const m of [back, front, shade]) { m.material.uniforms.uFlat.value = flat; m.material.uniforms.uTime.value = time; }
+        shade.material.uniforms.uP.value = p; logo.material.uniforms.uP.value = p;
+        logo.visible = api.fx.logo;
+        for (const m of all) {
+          const u = m.material.uniforms;
+          u.uFlat.value = flat; u.uTime.value = time; u.uWhite.value = api.fx.white; u.uInv.value = api.fx.inv; u.uLogoA.value = api.fx.logoA;
+        }
         renderer.render(scene, camera);
+      },
+      setLogo() {
+        const L = window.BH_LOGO; if (!L) return;
+        const viewH = 2 * Math.tan(THREE.MathUtils.degToRad(22.5)) * 0.55, viewW = viewH * (innerWidth / innerHeight);
+        const frac = innerWidth < 700 ? 0.62 : L.width;
+        const w = frac * viewW;
+        logo.material.uniforms.uLogo.value.set(w, w / L.aspect, (L.cx - 0.5) * viewW, -(L.cy - 0.5) * viewH);
       },
       setOrigin(sx, sy, gw, gh) {
         const hh = api.halfH, hw = hh * (innerWidth / innerHeight);
         const x = (sx / innerWidth * 2 - 1) * hw, y = -(sy / innerHeight * 2 - 1) * hh;
         const w = gw / innerHeight * 2 * hh, h = gh / innerHeight * 2 * hh;
-        for (const m of [back, front, shade]) {
+        for (const m of all) {
           m.material.uniforms.uOrigin.value.set(x, y, 0);
           m.material.uniforms.uStart.value.set(w * 0.8, h * 0.7);
         }
@@ -426,7 +461,8 @@ function enter(i, ghostImg) {
   document.body.appendChild(clone);
   const g = ghostImg.closest('.g'); g.style.transition = 'none'; g.style.visibility = 'hidden';
 
-  const tl = gsap.timeline({ onComplete: () => showPage(i, clone, g) });
+  const bhFlow = i === 0 && gl && window.BH_LOGO;          // I - by_herline: cloth with the logo, then the black page
+  const tl = gsap.timeline({ onComplete: () => (bhFlow ? showBH(clone, g) : showPage(i, clone, g)) });
   gsap.set(stage, { transformOrigin: `${gx}px ${chest}px` });
   // the world leans in, the figure surges forward, the other things step aside
   tl.to(stage, { scale: 1.22, duration: 1.2, ease: 'power2.in' }, 0)
@@ -435,7 +471,20 @@ function enter(i, ghostImg) {
       duration: 0.8, ease: 'power3.in' }, 0)
     .to(clone, { opacity: 0, duration: 0.25, ease: 'none' }, 0.6);
 
-  if (gl) {
+  if (bhFlow) {
+    gl.setOrigin(gx, top + gh * 0.2, gh * 0.55, gh * 0.9); gl.setLogo();
+    Object.assign(gl.fx, { white: 1, inv: 0, logoA: 0, logo: true });
+    glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
+    bhEl.style.overflow = 'hidden';                             // scroll stays locked during the whole transition
+    const u = { p: 0, flat: 0, logoA: 0, inv: 0 }, t0 = performance.now();
+    const draw = () => { gl.fx.logoA = u.logoA; gl.fx.inv = u.inv; gl.render(u.p, u.flat, (performance.now() - t0) / 1000); };
+    draw();
+    tl.to(u, { p: 1, duration: 0.75, ease: 'power1.in', onUpdate: draw }, 0)                  // 0.00-0.75 cloth flies in and fills the screen
+      .to(u, { logoA: 1, duration: 0.45, ease: 'power1.inOut', onUpdate: draw }, 0.25)       // the print on its back unrolls with it
+      .to(u, { flat: 1, duration: 0.45, ease: 'sine.inOut', onUpdate: draw }, 0.5)           // folds relax, logo settles dead centre
+      .to(u, { inv: 1, duration: 0.25, ease: 'sine.inOut', onUpdate: draw }, 1.15)           // 1.15-1.40 white -> black, ink -> white
+      .to({}, { duration: 0.05 }, 1.4);                                                       // timeline ends at 1.45
+  } else if (gl) {
     gl.setOrigin(gx, top + gh * 0.2, gh * 0.55, gh * 0.9);
     glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
     const u = { p: 0, flat: 0 }, t0 = performance.now();
@@ -450,6 +499,22 @@ function enter(i, ghostImg) {
     tl.to(veil, { clipPath: `circle(${Math.hypot(state.vw, state.vh)}px at ${gx}px ${chest}px)`,
       duration: 0.9, ease: 'power2.in' }, 0.05);
   }
+}
+
+function showBH(clone, g) {
+  bhEl.hidden = false; bhEl.scrollTop = 0;
+  hero.style.visibility = 'hidden'; state.paused = true;
+  clone.remove(); g.style.visibility = ''; g.style.transition = '';
+  gsap.set(stage, { clearProps: 'transform,transformOrigin' });
+  gsap.set(marquee, { opacity: 1 });
+  setActive(-1);
+  gsap.set([bhScroll, bhBack], { opacity: 0 });
+  gsap.to(glCanvas, { opacity: 0, duration: 0.3, ease: 'none', onComplete: () => {
+    glCanvas.style.display = 'none'; gl.fx.logo = false; Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0 });
+    bhEl.style.overflowY = 'auto'; state.busy = false;           // vertical scroll is open from 1.45s
+  } });
+  gsap.to(bhScroll, { opacity: 0.55, y: 0, duration: 1.0, delay: 0.25, ease: 'power1.out' });
+  gsap.to(bhBack, { opacity: 1, duration: 0.9, delay: 0.4, ease: 'power1.out' });
 }
 
 function showPage(i, clone, g) {
@@ -472,6 +537,19 @@ function showPage(i, clone, g) {
     { y: 0, opacity: (idx, el) => el.classList.contains('page-num') ? 0.6 : el.classList.contains('page-sub') ? 0.5 : 1,
       duration: 0.9, stagger: 0.1, ease: 'power2.out', delay: 0.15, clearProps: 'transform' });
 }
+
+$('#bhBack').addEventListener('click', () => {
+  if (state.busy) return;
+  state.busy = true; bhEl.style.overflow = 'hidden';
+  gsap.set(veil, { clipPath: 'none', background: '#000' });
+  gsap.timeline()
+    .to(veil, { opacity: 1, duration: 0.45, ease: 'power1.in' })
+    .add(() => {
+      bhEl.hidden = true; hero.style.visibility = ''; state.paused = false; last = performance.now();
+    })
+    .set(veil, { background: '' })
+    .to(veil, { opacity: 0, duration: 0.9, ease: 'power1.out', onComplete: () => { state.busy = false; } });
+});
 
 $('#back').addEventListener('click', () => {
   if (state.busy) return;

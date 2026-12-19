@@ -82,6 +82,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border:1px solid rgba(43,42,39,.35);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
 .back:hover{background:var(--ink);color:var(--milk);border-color:var(--ink)}
 
+/* ---------- I - by_herline page ---------- */
+.bh{position:fixed;inset:0;z-index:5;background:#000;color:#F3F2EE;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.bh[hidden]{display:none}
+.bh-hero{position:relative;height:100vh;height:100svh}
+.bh-logo{position:absolute;left:50.2%;top:51.3%;width:30.3vw;transform:translate(-50%,-50%);filter:invert(1);user-select:none;-webkit-user-drag:none}
+.bh-scroll{position:absolute;left:50%;bottom:28px;transform:translate(-50%,8px);font:300 14px/1 var(--serif);letter-spacing:.42em;padding-left:.42em;
+  text-transform:lowercase;opacity:0}
+.bh-scroll::after{content:"";display:block;width:1px;height:34px;margin:12px auto 0;background:linear-gradient(#F3F2EE,rgba(243,242,238,0));animation:bhs 2.4s ease-in-out infinite}
+@keyframes bhs{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.bh-more{min-height:120vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.bh-more p{font:300 clamp(34px,5vw,64px)/1 var(--serif);letter-spacing:.02em}
+.bh-more .bh-sub{font:italic 300 18px/1 var(--serif);letter-spacing:.08em;opacity:.5}
+.bh-back{position:fixed;left:26px;top:22px;z-index:2;font:400 14px/1 var(--serif);letter-spacing:.14em;color:#F3F2EE;padding:11px 22px;
+  border:1px solid rgba(243,242,238,.35);border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);opacity:0;
+  transition:background .3s,color .3s,border-color .3s}
+.bh-back:hover{background:#F3F2EE;color:#000;border-color:#F3F2EE}
+@media (max-width:700px){.bh-logo{width:62vw}.bh-back{left:16px;top:16px}}
+
 /* ---------- overlays ---------- */
 #intro .pi{z-index:8}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;display:none}
