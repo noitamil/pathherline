@@ -1,7 +1,7 @@
 :root{
   --milk:#F3F2EE;
   --ink:#2b2a27;
-  --W:max(100vw, 160vh);               /* tile = image crop pillar→pillar (1800×1125 = 1.6), always covers the viewport */
+  --W:max(90vw, 160vh);                /* tile = image crop pillar→pillar (1800×1125). 0.9 × the intro frame => the very same picture scale as the intro */
   --H:calc(var(--W) / 1.6);
   --serif:'Cormorant Garamond','Cinzel',Georgia,serif;
 }
@@ -17,7 +17,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ready .stage{opacity:1}
 .stage.dragging,.stage.dragging *{cursor:grabbing!important}
 .track{position:absolute;left:0;display:flex;height:var(--H);will-change:transform;
-  top:clamp(calc(100vh - var(--H)), calc(46vh - var(--H) / 2), 0px)}
+  top:clamp(calc(100vh - var(--H)), calc(50vh - var(--H) / 2), 0px)}
 .tile{position:relative;flex:0 0 var(--W);width:var(--W);height:var(--H)}
 .tile{--ext:5.5556%}                    /* the 2000px frame is wider than the 1800px pillar→pillar tile */
 /* The tile shows the picture from pillar to pillar. Its left edge fades in over the previous
@@ -83,6 +83,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .back:hover{background:var(--ink);color:var(--milk);border-color:var(--ink)}
 
 /* ---------- overlays ---------- */
+#intro .pi{z-index:8}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;display:none}
 #veil{position:fixed;inset:0;z-index:7;background:var(--milk);opacity:1;pointer-events:none}
 .rush{position:fixed;z-index:4;pointer-events:none;object-fit:cover;will-change:transform}

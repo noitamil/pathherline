@@ -59,6 +59,7 @@ void main(){
       <button class="pi-replay" type="button">replay intro</button>`;
     root.appendChild(el);
 
+    if (opts.replay === false) el.querySelector('.pi-replay').style.display = 'none';
     const $ = s => el.querySelector(s), $$ = s => [...el.querySelectorAll(s)];
     const bg = $('.pi-bg'), ghosts = $$('.pi-ghost'), shadows = $$('.pi-shadow');
     const pairs = $$('.pi-pair'), canvas = $('.pi-fog'), fb = $('.pi-fog-fb');

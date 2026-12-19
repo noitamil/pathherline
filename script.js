@@ -496,11 +496,31 @@ async function boot() {
   measure();
   buildMarquee();
   gl = initGL();
-  state.off = state.W * 0.02;
+  // the hero starts framed exactly like the intro's last picture (same scale, same centre)
+  state.off = (state.W - state.vw) / 2;
   document.body.classList.add('ready');
   gsap.to(veil, { opacity: 0, duration: 1.1, ease: 'power1.out' });
   last = performance.now();
   requestAnimationFrame(tick);
+  playIntro();
+}
+
+/* Intro → hero hand-over: the hero waits underneath, the intro cross-fades into it. */
+function playIntro() {
+  if (!window.PathIntro || location.hash === '#skip') return;
+  const host = $('#intro');
+  state.busy = true;                       // hero ignores the pointer while the intro plays
+  gsap.set(marquee, { opacity: 0 });
+  const intro = window.PathIntro.mount(host, {
+    base: 'img/', replay: false,
+    onIntroComplete() {
+      state.busy = false;
+      const pi = host.firstElementChild;
+      pi.style.pointerEvents = 'none';
+      gsap.to(marquee, { opacity: 1, duration: 1.2, ease: 'power1.out', delay: 0.3 });
+      gsap.to(pi, { opacity: 0, duration: 1.0, ease: 'power1.inOut', onComplete: () => intro.destroy() });
+    },
+  });
 }
 if (window.gsap) boot(); else addEventListener('load', boot);
 })();

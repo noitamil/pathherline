@@ -1,6 +1,5 @@
 /* PathIntro — isolated styles (everything is scoped under .pi) */
 .pi, .pi *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;margin:0;background:#d9dad5;overflow:hidden}
 
 .pi{
   --milk:#F3F2EE;
