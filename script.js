@@ -217,7 +217,7 @@ function tick(now) {
   } else want = state.active;
   track.style.cursor = (!state.busy && state.mHover < 0 && want >= 0) ? 'pointer' : '';
   if (want !== hov.want) { hov.want = want; hov.since = now; }
-  if (state.busy || want === -1 || now - hov.since > 110) setActive(want);
+  if (state.busy || want === -1 || now - hov.since > 160) setActive(want);
 
   // marquee
   const target = state.overMarquee ? 0 : 1;
