@@ -64,7 +64,7 @@ void main(){
     const pairs = $$('.pi-pair'), canvas = $('.pi-fog'), fb = $('.pi-fog-fb');
 
     /* ---------- fog (WebGL) ---------- */
-    const fog = { density: 0.9, clear: 0, residual: 0.1 };
+    const fog = { density: 0.68, clear: 0, residual: 0.1 };
     let gl = null, prog, loc = {}, running = true;
     try {
       gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
@@ -113,28 +113,29 @@ void main(){
       gsap.set(ghosts, { opacity: 0, filter: 'blur(16px)', y: 12 });
       gsap.set(shadows, { opacity: 0, scale: 0.9 });
       gsap.set(pairs, { opacity: 1, filter: 'blur(0px)' });   // PA TH is there from the very first frame
-      fog.density = 0.9; fog.clear = 0; fog.residual = 0.1;
+      fog.density = 0.68; fog.clear = 0; fog.residual = 0.1;
     }
     function play() {
       if (tl) tl.kill();
       reset();
       tl = gsap.timeline({ onComplete: () => { opts.onIntroComplete && opts.onIntroComplete(); } });
+      const START = 1.7;                       // PATH fades and the fog starts to part at the same moment
       const END = 5.2;                         // slower, calmer dispersal
       const fade = (targets, vars, at) => tl.to(targets, vars, at);
 
-      // 0–2.3  PATH simply stays, readable in the drifting fog
-      // 2.3  it dissolves into the haze together with the fog parting, for good
-      fade(pairs, { opacity: 0, filter: 'blur(10px)', duration: 1.8, ease: 'sine.inOut' }, 2.3);   // same moment the fog starts to part
+      // 0–1.7  PATH simply stays, readable in the drifting fog
+      // 1.7  it dissolves into the haze together with the fog parting, for good
+      fade(pairs, { opacity: 0, filter: 'blur(10px)', duration: 1.6, ease: 'sine.inOut' }, START);   // same moment the fog starts to part
       // 2.3–3.6  fog parts, picture sharpens, figures materialise
-      fade(bg, { filter: 'blur(0px)', duration: END - 2.3, ease: 'sine.inOut' }, 2.3);
-      fade(fog, { density: 0.0, clear: 1, duration: END - 2.3, ease: 'sine.inOut' }, 2.3);   // fog parts to both sides
+      fade(bg, { filter: 'blur(0px)', duration: END - START, ease: 'sine.inOut' }, START);
+      fade(fog, { density: 0.0, clear: 1, duration: END - START, ease: 'sine.inOut' }, START);   // fog parts to both sides
       const ghostIn = (i, at) => {          // every figure lands exactly at END
         const d = END - at;
         fade(ghosts[i], { opacity: 1, filter: 'blur(0px)', y: 0, duration: d, ease: 'power2.out' }, at);
         fade(shadows[i], { opacity: 1, scale: 1, duration: d, ease: 'power2.out' }, at);
       };
-      ghostIn(1, 2.9); ghostIn(2, 2.9);    // II and III first (centre) …
-      ghostIn(0, 3.05); ghostIn(3, 3.05);    // … then I and IV, 0.15s later
+      ghostIn(1, START + 0.6); ghostIn(2, START + 0.6);    // II and III first (centre) …
+      ghostIn(0, START + 0.75); ghostIn(3, START + 0.75);    // … then I and IV, 0.15s later
       // onComplete fires when the timeline ends, at END
       return tl;
     }
