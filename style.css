@@ -78,9 +78,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .page-num{font:300 18px/1 var(--serif);letter-spacing:.3em;padding-left:.3em;opacity:.6}
 .page-title{font:300 clamp(44px,8vw,112px)/1 var(--serif);letter-spacing:.02em}
 .page-sub{font:italic 300 18px/1 var(--serif);letter-spacing:.08em;opacity:.5}
-.back{margin-top:36px;font:400 15px/1 var(--serif);letter-spacing:.14em;padding:13px 28px;
-  border:1px solid rgba(43,42,39,.35);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
-.back:hover{background:var(--ink);color:var(--milk);border-color:var(--ink)}
+.back{margin-top:36px;color:var(--ink)}
 
 /* ---------- I - by_herline page ---------- */
 .bh{position:fixed;inset:0;z-index:5;background:#000;color:#F3F2EE;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
@@ -91,11 +89,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   text-transform:lowercase;opacity:0}
 .bh-scroll::after{content:"";display:block;width:1px;height:34px;margin:12px auto 0;background:linear-gradient(#F3F2EE,rgba(243,242,238,0));animation:bhs 2.4s ease-in-out infinite}
 @keyframes bhs{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.bh-back{position:fixed;left:26px;top:22px;z-index:2;font:400 14px/1 var(--serif);letter-spacing:.14em;color:#F3F2EE;padding:11px 22px;
-  border:1px solid rgba(243,242,238,.35);border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);opacity:0;
-  transition:background .3s,color .3s,border-color .3s}
-.bh-back:hover{background:#F3F2EE;color:#000;border-color:#F3F2EE}
-@media (max-width:700px){.bh-logo{width:62vw}.bh-back{left:16px;top:16px}}
+.bh-back{position:fixed;left:36px;top:28px;z-index:50;color:#F3F2EE;opacity:0;transition:color .35s,opacity .35s}
+@media (max-width:700px){.bh-logo{width:62vw}.bh-back{left:16px;top:22px}}
 
 /* ---------- overlays ---------- */
 #intro .pi{z-index:8}
@@ -146,8 +141,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* ---------- by_herline · ITEMS (white) ---------- */
-.bh.light .bh-back{color:#000;border-color:rgba(0,0,0,.35);background:rgba(255,255,255,.5)}
-.bh.light .bh-back:hover{background:#000;color:#fff;border-color:#000}
+.bh.light .bh-back{color:#000}
 .order-bot{transition:opacity .6s,border-color .3s,color .3s}
 .order-bot.dark{color:#000;border-color:rgba(0,0,0,.4)}
 .order-bot.dark:hover{border-color:#000}
@@ -266,3 +260,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .s4-sum{order:6;padding:0 20px;font-size:11px}
   .s4-backlink{order:7;align-self:flex-start;margin:0 20px;font-size:12px;padding:6px 0}
 }
+
+/* ---------- one "back to arches" style for the whole site: a quiet text link with a thin arrow ---------- */
+.back,.bh-back,.s4-backlink{display:inline-flex;align-items:center;gap:12px;background:none;border:0;border-radius:0;padding:6px 0;
+  font:300 12px/1 'Inter',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.back::before,.bh-back::before,.s4-backlink::before{content:"";flex:none;width:26px;height:9px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 9'%3E%3Cpath d='M26 4.5H1M5 .6 1 4.5 5 8.4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 9'%3E%3Cpath d='M26 4.5H1M5 .6 1 4.5 5 8.4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.back:hover::before,.bh-back:hover::before,.s4-backlink:hover::before{transform:translateX(-5px)}
+.back:hover,.bh-back:hover,.s4-backlink:hover{text-decoration:underline;text-underline-offset:.45em;text-decoration-thickness:1px}
+.s4-backlink{right:1.6vw;gap:.7vw}
+.s4-backlink::before{width:1.8vw;height:.6vw}
+@media (max-width:767px){.s4-backlink{gap:10px}.s4-backlink::before{width:24px;height:8px}}
