@@ -216,3 +216,53 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lb.in img{opacity:1;transform:none}
 @media (max-width:767px){.lb{min-height:100svh}}
 @media (prefers-reduced-motion:reduce){.lb img{transition:none;opacity:1;transform:none}}
+
+/* ---------- by_herline · section 4 (black archive board) ---------- */
+.s4{position:relative;background:#000;color:#fff;min-height:100vh;min-height:100svh;overflow-x:clip;font-family:'Inter',system-ui,sans-serif}
+.s4-stage{position:relative;width:100%;height:max(100svh,56.25vw)}
+.s4 img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.s4 figure{margin:0;position:absolute}
+.s4-look{left:0;top:0;bottom:0;width:40vw;overflow:hidden}
+.s4-logo{position:absolute;left:54%;top:52.5%;width:25%!important;height:auto!important;transform:translate(-50%,-50%);filter:invert(1);object-fit:contain!important}
+.s4-season{position:absolute;right:2.6%;bottom:1.8%;font:300 .8vw/1 'Inter',sans-serif;letter-spacing:.04em;text-shadow:0 0 8px rgba(0,0,0,.35)}
+.s4-top{position:absolute;left:41.3vw;top:1.5vw;margin:0;font:300 .8vw/1 'Inter',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.s4-rit{right:0;top:0;width:31.8vw}
+.s4-rit img{height:auto;aspect-ratio:4/3}
+.s4-rit figcaption,.s4-live figcaption{margin-top:.75vw;font:300 .78vw/1.4 'Inter',sans-serif;letter-spacing:.01em}
+.s4-tags{position:absolute;left:41.3vw;bottom:3.2vw;display:flex;gap:1.05vw}
+.s4-tag{position:relative;width:11.4vw;aspect-ratio:228/388;background:#f4f4f2;color:#0b0b0b;box-shadow:0 .2vw .8vw rgba(0,0,0,.35)}
+.s4-hole{position:absolute;left:50%;top:4.2%;width:7.5%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#000;box-shadow:inset 0 .08vw .15vw rgba(255,255,255,.12)}
+.s4-front span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:400 1.1vw/1 'Times New Roman',Times,serif;letter-spacing:.01em}
+.s4-back p{position:absolute;left:8%;right:8%;top:38%;margin:0;text-align:center;font:400 .98vw/1.38 'Pinyon Script','Snell Roundhand',cursive}
+.s4-care{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;gap:.3vw}
+.s4-care svg{width:1vw;height:1vw;fill:none;stroke:#0b0b0b;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.s4-live{right:auto;left:75vw;bottom:10.8vw;width:22.2vw}
+.s4-gif{position:relative;width:13.35vw;aspect-ratio:4/3;overflow:hidden}
+.s4-gif img{object-position:50% 30%}
+.s4-gif em{position:absolute;right:.4vw;top:.4vw;padding:.2vw .4vw;background:rgba(0,0,0,.55);font:300 .62vw/1 'Inter',sans-serif;font-style:normal;letter-spacing:.04em}
+.s4-live figcaption{width:22vw;text-transform:none}
+.s4-sum{position:absolute;right:1.6vw;bottom:6.6vw;margin:0;font:300 .8vw/1 'Inter',sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.65);text-transform:uppercase}
+.s4-backlink{position:absolute;right:1.6vw;bottom:4.7vw;font:300 .8vw/1 'Inter',sans-serif;letter-spacing:.04em;color:#fff;background:none;border:0;padding:.3vw 0;cursor:pointer}
+.s4-backlink:hover{text-decoration:underline;text-underline-offset:.3em}
+.order-bot,.s4 ~ .order-bot{text-shadow:0 0 10px rgba(0,0,0,.45)}
+@media (max-width:767px){
+  .s4-stage{height:auto;display:flex;flex-direction:column;gap:22px;padding:56px 0 64px}
+  .s4 figure,.s4-top,.s4-tags,.s4-sum,.s4-backlink{position:static}
+  .s4-look{order:2;width:100%;aspect-ratio:3/4;position:relative!important}
+  .s4-season{font-size:11px}
+  .s4-top{order:1;padding:0 20px;font-size:11px}
+  .s4-rit{order:3;width:100%}
+  .s4-rit figcaption,.s4-live figcaption{padding:0 20px;font-size:12px;margin-top:10px}
+  .s4-rit figcaption{margin-top:10px}
+  .s4-tags{order:4;gap:12px;padding:0 20px;justify-content:center}
+  .s4-tag{width:calc(50% - 26px)}
+  .s4-front span{font-size:15px}
+  .s4-back p{font-size:13px}
+  .s4-care svg{width:14px;height:14px}
+  .s4-live{order:5;left:auto;width:auto;padding:0 20px}
+  .s4-gif{width:70%}
+  .s4-gif em{font-size:10px}
+  .s4-live figcaption{width:auto;padding:0}
+  .s4-sum{order:6;padding:0 20px;font-size:11px}
+  .s4-backlink{order:7;align-self:flex-start;margin:0 20px;font-size:12px;padding:6px 0}
+}

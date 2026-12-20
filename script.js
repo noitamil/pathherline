@@ -27,7 +27,7 @@ const hero = $('#hero'), stage = $('#stage'), track = $('#track');
 const marquee = $('#marquee'), mtrack = $('#mtrack');
 const page = $('#page'), glCanvas = $('#gl'), veil = $('#veil');
 const bhEl = $('#bh'), bhScroll = $('#bhScroll'), bhBack = $('#bhBack');
-if (window.BH_LOGO) { $('#bhLogo').src = window.BH_LOGO.src; $('#itLogo').src = window.BH_LOGO.src; }
+if (window.BH_LOGO) { $('#bhLogo').src = window.BH_LOGO.src; $('#itLogo').src = window.BH_LOGO.src; $('#s4Logo').src = window.BH_LOGO.src; }
 
 const state = {
   off: 0, vel: 0,                 // camera offset (px) and its velocity
@@ -683,5 +683,8 @@ function playIntro() {
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { lb.classList.add('in'); o.disconnect(); } },
     { root: bhEl, threshold: 0.15 }).observe(lb);
 })();
+
+/* section 4: text link repeats the pill's "back to arches" */
+$('#s4Back').addEventListener('click', () => bhBack.click());
 if (window.gsap) boot(); else addEventListener('load', boot);
 })();
