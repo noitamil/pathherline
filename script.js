@@ -635,8 +635,11 @@ function playIntro() {
   $('#itNext').addEventListener('click', () => go(cur + 1));
   const coarse = matchMedia('(hover: none)');
   document.querySelectorAll('.it-card').forEach(c => {
-    if (c.classList.contains('it-dress')) return;
-    c.addEventListener('click', () => { if (coarse.matches) c.classList.toggle('flip'); });
+    const hit = c.querySelector('.it-hit');
+    if (!hit) return;                                   // the dress only plays its loop
+    hit.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') c.classList.add('hov'); });
+    hit.addEventListener('pointerleave', () => c.classList.remove('hov'));
+    hit.addEventListener('click', () => { if (coarse.matches) c.classList.toggle('flip'); });
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flip'); } });
   });
   const ob = $('#orderBot'), sec = $('#items');
