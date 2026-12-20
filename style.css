@@ -203,3 +203,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .it-anim i:nth-child(3){background-image:url(img/items/dress-2.jpg)}
 .it-anim i:nth-child(4){background-image:url(img/items/dress-3.jpg)}
 .it-anim i:nth-child(5){background-image:url(img/items/dress-4.jpg)}
+
+/* the inactive catalog page must never show through (captions had their own z-index) */
+.it-page:not(.on){pointer-events:none}
+.it-page:not(.on) .it-name,.it-page:not(.on) .it-hit,.it-page:not(.on) .it-media{visibility:hidden;transition:visibility 0s .55s}
+.it-page.on .it-name,.it-page.on .it-hit,.it-page.on .it-media{visibility:visible}
