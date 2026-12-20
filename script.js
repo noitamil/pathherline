@@ -27,7 +27,7 @@ const hero = $('#hero'), stage = $('#stage'), track = $('#track');
 const marquee = $('#marquee'), mtrack = $('#mtrack');
 const page = $('#page'), glCanvas = $('#gl'), veil = $('#veil');
 const bhEl = $('#bh'), bhScroll = $('#bhScroll'), bhBack = $('#bhBack');
-if (window.BH_LOGO) $('#bhLogo').src = window.BH_LOGO.src;
+if (window.BH_LOGO) { $('#bhLogo').src = window.BH_LOGO.src; $('#itLogo').src = window.BH_LOGO.src; }
 
 const state = {
   off: 0, vel: 0,                 // camera offset (px) and its velocity
@@ -621,5 +621,32 @@ function playIntro() {
     },
   });
 }
+
+/* ---------- ITEMS: pages, tap-to-flip, light/dark chrome ---------- */
+(() => {
+  const pages = [...document.querySelectorAll('.it-page')], num = $('#itNum');
+  let cur = 0;
+  const go = n => {
+    cur = (n + pages.length) % pages.length;
+    pages.forEach((p, i) => p.classList.toggle('on', i === cur));
+    num.textContent = `[ 0${cur + 1} / 0${pages.length} ]`;
+  };
+  $('#itPrev').addEventListener('click', () => go(cur - 1));
+  $('#itNext').addEventListener('click', () => go(cur + 1));
+  const coarse = matchMedia('(hover: none)');
+  document.querySelectorAll('.it-card').forEach(c => {
+    if (c.classList.contains('it-dress')) return;
+    c.addEventListener('click', () => { if (coarse.matches) c.classList.toggle('flip'); });
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flip'); } });
+  });
+  const ob = $('#orderBot'), sec = $('#items');
+  const chrome = () => {
+    const r = sec.getBoundingClientRect(), vh = innerHeight;
+    ob.classList.toggle('dark', r.top < vh - 50 && r.bottom > vh - 50);
+    bhEl.classList.toggle('light', r.top < 40 && r.bottom > 40);
+  };
+  bhEl.addEventListener('scroll', chrome, { passive: true });
+  addEventListener('resize', chrome);
+})();
 if (window.gsap) boot(); else addEventListener('load', boot);
 })();
