@@ -651,5 +651,27 @@ function playIntro() {
   bhEl.addEventListener('scroll', chrome, { passive: true });
   addEventListener('resize', chrome);
 })();
+
+/* ---------- dress sprite sheet player (10 x 14 frames, 24 fps) ---------- */
+(() => {
+  const el = document.querySelector('.it-anim');
+  if (!el) return;
+  const COLS = 10, ROWS = 14, N = 140, FPS = 24;
+  let t0 = 0, last = -1, raf = 0, seen = true;
+  const draw = now => {
+    raf = 0;
+    if (!seen || document.hidden) return;
+    const f = Math.floor((now - t0) / (1000 / FPS)) % N;
+    if (f !== last) {
+      last = f;
+      el.style.backgroundPosition = `${(f % COLS) / (COLS - 1) * 100}% ${Math.floor(f / COLS) / (ROWS - 1) * 100}%`;
+    }
+    raf = requestAnimationFrame(draw);
+  };
+  const run = () => { if (!raf) { t0 = performance.now() - (last < 0 ? 0 : last) * (1000 / FPS); raf = requestAnimationFrame(draw); } };
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) run(); }, { threshold: 0 }).observe(el);
+  document.addEventListener('visibilitychange', run);
+  run();
+})();
 if (window.gsap) boot(); else addEventListener('load', boot);
 })();
