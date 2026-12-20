@@ -684,7 +684,5 @@ function playIntro() {
     { root: bhEl, threshold: 0.15 }).observe(lb);
 })();
 
-/* section 4: text link repeats the pill's "back to arches" */
-$('#s4Back').addEventListener('click', () => bhBack.click());
 if (window.gsap) boot(); else addEventListener('load', boot);
 })();
