@@ -112,7 +112,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* ---------- by_herline · section 1 ---------- */
-.order-bot{position:fixed;top:28px;right:36px;z-index:50;font:400 13px/1 'Inter',system-ui,sans-serif;letter-spacing:.14em;color:#F3F2EE;text-decoration:none;
+.order-bot{position:fixed;bottom:28px;right:36px;z-index:50;font:400 13px/1 'Inter',system-ui,sans-serif;letter-spacing:.14em;color:#F3F2EE;text-decoration:none;
   padding-bottom:4px;border-bottom:1px solid rgba(243,242,238,.4);opacity:0;pointer-events:none;transition:opacity .6s,border-color .3s}
 .order-bot.show{opacity:1;pointer-events:auto}
 .order-bot:hover{border-color:#F3F2EE}
@@ -132,7 +132,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s1-explore{position:absolute;left:50%;bottom:2.2vw;width:1px;height:48px;background:linear-gradient(rgba(243,242,238,0),rgba(243,242,238,.75))}
 .s1-explore::after{content:"";position:absolute;left:-4px;bottom:0;width:8px;height:8px;border-right:1px solid rgba(243,242,238,.75);border-bottom:1px solid rgba(243,242,238,.75);transform:rotate(45deg) translate(-2px,-2px);transform-origin:center}
 @media (max-width:767px){
-  .order-bot{top:22px;right:16px;font-size:12px}
+  .order-bot{bottom:20px;right:16px;font-size:12px}
   .s1{padding-top:72px}
   .s1-stage{height:auto;display:flex;flex-direction:column;gap:22px;padding:0 20px 28px}
   .s1-title,.s1-title span,.s1 figure,  .s1-title{font-size:11.5vw;display:flex;flex-direction:column;line-height:.95;letter-spacing:-.03em}
