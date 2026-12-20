@@ -208,3 +208,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .it-page:not(.on){pointer-events:none}
 .it-page:not(.on) .it-name,.it-page:not(.on) .it-hit,.it-page:not(.on) .it-media{visibility:hidden;transition:visibility 0s .55s}
 .it-page.on .it-name,.it-page.on .it-hit,.it-page.on .it-media{visibility:visible}
+
+/* ---------- by_herline · lookbook (full-bleed photo) ---------- */
+.lb{position:relative;width:100%;min-height:100vh;min-height:100svh;background:#000;overflow:clip}
+.lb picture,.lb img{display:block;position:absolute;inset:0;width:100%;height:100%}
+.lb img{object-fit:cover;object-position:center;opacity:0;transform:scale(1.035);transition:opacity 1.4s ease,transform 2.2s cubic-bezier(.22,.61,.36,1)}
+.lb.in img{opacity:1;transform:none}
+@media (max-width:767px){.lb{min-height:100svh}}
+@media (prefers-reduced-motion:reduce){.lb img{transition:none;opacity:1;transform:none}}

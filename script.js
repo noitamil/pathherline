@@ -675,5 +675,13 @@ function playIntro() {
   document.addEventListener('visibilitychange', run);
   run();
 })();
+
+/* lookbook: gentle reveal when it scrolls into view (no scroll-jacking) */
+(() => {
+  const lb = $('#lookbook');
+  if (!lb) return;
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { lb.classList.add('in'); o.disconnect(); } },
+    { root: bhEl, threshold: 0.15 }).observe(lb);
+})();
 if (window.gsap) boot(); else addEventListener('load', boot);
 })();
