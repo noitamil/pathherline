@@ -193,3 +193,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .it-media video{filter:brightness(1.24) contrast(1.05)}
 
 .it-media img{transform-origin:50% 50%}
+
+/* dress: 140-frame sprite sheet (10 x 14), 24fps, plays on the GPU */
+.it-media .it-anim{position:absolute;top:0;bottom:0;left:50%;width:auto;height:100%;aspect-ratio:288/551;transform:translateX(-50%);
+  background:#fff url(img/items/item-1-tension-dress-sheet.webp) 0 0/1000% 1400% no-repeat;filter:brightness(1.14) contrast(1.04);
+  animation:dx .583s steps(10) infinite,dy 5.833s steps(14) infinite}
+@keyframes dx{to{background-position-x:111.111%}}
+@keyframes dy{to{background-position-y:107.692%}}
+@media (prefers-reduced-motion:reduce){.it-media .it-anim{animation:none}}
