@@ -609,12 +609,15 @@ function playIntro() {
   gsap.set(marquee, { opacity: 0 });
   const intro = window.PathIntro.mount(host, {
     base: 'img/', replay: false,
-    onIntroComplete() {
+    onIntroClearing() {                    // unlock as soon as the fog has mostly parted
       state.busy = false;
+      host.firstElementChild.style.pointerEvents = 'none';
+      gsap.to(marquee, { opacity: 1, duration: 1.0, ease: 'power1.out' });
+    },
+    onIntroComplete() {
       const pi = host.firstElementChild;
       pi.style.pointerEvents = 'none';
-      gsap.to(marquee, { opacity: 1, duration: 1.2, ease: 'power1.out', delay: 0.3 });
-      gsap.to(pi, { opacity: 0, duration: 1.0, ease: 'power1.inOut', onComplete: () => intro.destroy() });
+      gsap.to(pi, { opacity: 0, duration: 0.8, ease: 'power1.inOut', onComplete: () => intro.destroy() });
     },
   });
 }

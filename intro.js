@@ -138,6 +138,7 @@ void main(){
       };
       ghostIn(1, START + 0.6); ghostIn(2, START + 0.6);    // II and III first (centre) …
       ghostIn(0, START + 0.75); ghostIn(3, START + 0.75);    // … then I and IV, 0.15s later
+      tl.call(() => { opts.onIntroClearing && opts.onIntroClearing(); }, null, START + 1.9);   // fog mostly gone: site may unlock
       // onComplete fires when the timeline ends, at END
       return tl;
     }
