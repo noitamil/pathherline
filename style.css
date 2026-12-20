@@ -167,7 +167,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .it-media{pointer-events:none}
 .it-hit{position:absolute;pointer-events:auto;cursor:pointer}
 .it-b{opacity:0;transition:opacity .5s ease}
-.it-name{position:absolute;left:0;right:0;top:36.6vw;margin:0;text-align:center;font:900 1.6vw/1.15 var(--ab);text-transform:uppercase;letter-spacing:0}
+.it-name{position:absolute;left:50%;transform:translateX(-50%);width:25vw;z-index:4;top:36.6vw;margin:0;text-align:center;font:900 1.6vw/1.15 var(--ab);text-transform:uppercase;letter-spacing:0}
 @media (hover:hover){.it-card.hov .it-b{opacity:1}.it-card.hov .it-f{opacity:0}}
 .it-card.flip .it-b{opacity:1}
 .it-card.flip .it-f{opacity:0}
@@ -179,7 +179,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .it{height:auto;display:block;padding:0 0 56px}
   .it-stage{height:auto;display:flex;flex-direction:column;align-items:center;padding-top:76px}
   .it-logo,.it-title,.it-rub,.it-pages,.it-nav{position:static}
-  .it-name{position:relative;z-index:2;top:auto;left:auto;right:auto}
+  .it-name{position:relative;z-index:2;top:auto;left:auto;right:auto;transform:none;width:auto}
   .it-logo{width:120px;align-self:flex-start;margin-left:20px}
   .it-title{font-size:44px;margin-top:22px}
   .it-rub{font-size:12px;margin-top:12px}
