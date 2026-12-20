@@ -230,11 +230,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s4-back p{position:absolute;left:8%;right:8%;top:38%;margin:0;text-align:center;font:400 .98vw/1.38 'Pinyon Script','Snell Roundhand',cursive}
 .s4-care{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;gap:.3vw}
 .s4-care svg{width:1vw;height:1vw;fill:none;stroke:#0b0b0b;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.s4-live{right:auto;left:75vw;bottom:10.8vw;width:22.2vw}
-.s4-gif{position:relative;width:13.35vw;aspect-ratio:4/3;overflow:hidden}
+.s4-live{right:auto;left:70vw;bottom:3.2vw;width:27vw}
+.s4-gif{position:relative;width:20vw;aspect-ratio:4/3;overflow:hidden}
 .s4-gif img{object-position:50% 30%}
 .s4-gif em{position:absolute;right:.4vw;top:.4vw;padding:.2vw .4vw;background:rgba(0,0,0,.55);font:300 .62vw/1 'Inter',sans-serif;font-style:normal;letter-spacing:.04em}
-.s4-live figcaption{width:22vw;text-transform:none}
+.s4-live figcaption{width:27vw;text-transform:none}
 .s4-sum{position:absolute;right:1.6vw;bottom:6.6vw;margin:0;font:300 .8vw/1 'Inter',sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.65);text-transform:uppercase}
 .s4-backlink{position:absolute;right:1.6vw;bottom:4.7vw;font:300 .8vw/1 'Inter',sans-serif;letter-spacing:.04em;color:#fff;background:none;border:0;padding:.3vw 0;cursor:pointer}
 .s4-backlink:hover{text-decoration:underline;text-underline-offset:.3em}
@@ -254,7 +254,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .s4-back p{font-size:13px}
   .s4-care svg{width:14px;height:14px}
   .s4-live{order:5;left:auto;width:auto;padding:0 20px}
-  .s4-gif{width:70%}
+  .s4-gif{width:100%}
   .s4-gif em{font-size:10px}
   .s4-live figcaption{width:auto;padding:0}
   .s4-sum{order:6;padding:0 20px;font-size:11px}
