@@ -652,23 +652,25 @@ function playIntro() {
   addEventListener('resize', chrome);
 })();
 
-/* ---------- dress sprite sheet player (10 x 14 frames, 24 fps) ---------- */
+/* ---------- dress player: 169 frames in 5 sheets (10 x 4), 30 fps ---------- */
 (() => {
   const el = document.querySelector('.it-anim');
   if (!el) return;
-  const COLS = 10, ROWS = 14, N = 140, FPS = 24;
-  let t0 = 0, last = -1, raf = 0, seen = true;
+  const layers = [...el.children], COLS = 10, ROWS = 4, PER = 40, N = 169, FPS = 30;
+  let t0 = 0, last = -1, shown = -1, raf = 0, seen = true;
   const draw = now => {
     raf = 0;
     if (!seen || document.hidden) return;
     const f = Math.floor((now - t0) / (1000 / FPS)) % N;
     if (f !== last) {
       last = f;
-      el.style.backgroundPosition = `${(f % COLS) / (COLS - 1) * 100}% ${Math.floor(f / COLS) / (ROWS - 1) * 100}%`;
+      const s = Math.floor(f / PER), k = f % PER;
+      if (s !== shown) { if (shown >= 0) layers[shown].classList.remove('on'); layers[s].classList.add('on'); shown = s; }
+      layers[s].style.backgroundPosition = `${(k % COLS) / (COLS - 1) * 100}% ${Math.floor(k / COLS) / (ROWS - 1) * 100}%`;
     }
     raf = requestAnimationFrame(draw);
   };
-  const run = () => { if (!raf) { t0 = performance.now() - (last < 0 ? 0 : last) * (1000 / FPS); raf = requestAnimationFrame(draw); } };
+  const run = () => { if (!raf) { t0 = performance.now() - Math.max(last, 0) * (1000 / FPS); raf = requestAnimationFrame(draw); } };
   new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) run(); }, { threshold: 0 }).observe(el);
   document.addEventListener('visibilitychange', run);
   run();

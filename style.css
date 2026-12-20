@@ -194,6 +194,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .it-media img{transform-origin:50% 50%}
 
-/* dress: 140-frame sprite sheet (10 x 14), 24fps, plays on the GPU */
-.it-media .it-anim{position:absolute;top:0;bottom:0;left:50%;width:auto;height:100%;aspect-ratio:440/841;transform:translateX(-50%);
-  background:#fff url(img/items/item-1-tension-dress-sheet.webp) 0 0/1000% 1400% no-repeat;filter:brightness(1.14) contrast(1.04);}
+/* dress: 169 real video frames in 5 JPEG sheets (10 x 4 each), played by script.js */
+.it-media .it-anim{position:absolute;top:0;bottom:0;left:50%;width:auto;height:100%;aspect-ratio:440/841;transform:translateX(-50%);background:#fff;filter:brightness(1.14) contrast(1.04)}
+.it-anim i{position:absolute;inset:0;visibility:hidden;background:#fff 0 0/1000% 400% no-repeat}
+.it-anim i.on{visibility:visible}
+.it-anim i:nth-child(1){background-image:url(img/items/dress-0.jpg)}
+.it-anim i:nth-child(2){background-image:url(img/items/dress-1.jpg)}
+.it-anim i:nth-child(3){background-image:url(img/items/dress-2.jpg)}
+.it-anim i:nth-child(4){background-image:url(img/items/dress-3.jpg)}
+.it-anim i:nth-child(5){background-image:url(img/items/dress-4.jpg)}
