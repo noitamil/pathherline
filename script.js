@@ -532,6 +532,7 @@ function showBH(clone, g) {
   } });
   gsap.to(bhScroll, { opacity: 0.55, y: 0, duration: 1.0, delay: 0.25, ease: 'power1.out' });
   gsap.to(bhBack, { opacity: 1, duration: 0.9, delay: 0.4, ease: 'power1.out' });
+  $('#orderBot').classList.add('show');
 }
 
 function showPage(i, clone, g) {
@@ -562,7 +563,7 @@ $('#bhBack').addEventListener('click', () => {
   gsap.timeline()
     .to(veil, { opacity: 1, duration: 0.45, ease: 'power1.in' })
     .add(() => {
-      bhEl.hidden = true; hero.style.visibility = ''; state.paused = false; last = performance.now();
+      bhEl.hidden = true; $('#orderBot').classList.remove('show'); hero.style.visibility = ''; state.paused = false; last = performance.now();
     })
     .set(veil, { background: '' })
     .to(veil, { opacity: 0, duration: 0.9, ease: 'power1.out', onComplete: () => { state.busy = false; } });
