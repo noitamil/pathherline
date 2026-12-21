@@ -617,6 +617,7 @@ function showPT(clone, g) {
   gsap.fromTo(q('.pt-whoimg'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1, delay: 0.4, ease: 'power2.out' });
   gsap.fromTo(q('.pt-title'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.0, delay: 0.3, ease: 'power2.out' });
   gsap.fromTo(q('.pt-portrait'), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.2, delay: 0.5, ease: 'power2.out' });
+  gsap.fromTo(q('.pt-ig'), { opacity: 0 }, { opacity: 1, duration: 0.9, delay: 1.0, ease: 'power2.out' });
   gsap.fromTo(q('.pt-time'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 1.0, delay: 0.75, ease: 'power2.out' });
   gsap.fromTo(q('.pt-bc'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.8, ease: 'power2.out' });
   gsap.to(ptBack, { opacity: 1, duration: 0.9, delay: 0.8 });

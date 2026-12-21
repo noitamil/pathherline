@@ -343,3 +343,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pt-who{display:flex;align-items:center;justify-content:center}
 .pt-whoimg{width:46.75vw;height:auto;user-select:none;-webkit-user-drag:none}
 @media (max-width:767px){.pt-whoimg{width:84vw}}
+
+.pt-ig{margin-top:1.2svh;font:400 clamp(12px,.95vw,18px)/1 var(--serif);letter-spacing:.24em;padding-left:.24em;color:#141413;text-decoration:none;border-bottom:1px solid rgba(20,20,19,.45);padding-bottom:4px;transition:border-color .3s,opacity .3s}
+.pt-ig:hover{border-bottom-color:#141413}
