@@ -339,3 +339,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pt-title{width:95.75vw;height:auto;user-select:none;-webkit-user-drag:none}
 .pt-portrait{height:42.8svh;width:auto;aspect-ratio:368/482;object-fit:cover;object-position:56% 42%;display:block}
 .pt-time{width:29.7vw;min-width:230px;height:auto;margin-top:-1.8svh}
+
+.pt-who{display:flex;align-items:center;justify-content:center}
+.pt-whoimg{width:46.75vw;height:auto;user-select:none;-webkit-user-drag:none}
+@media (max-width:767px){.pt-whoimg{width:84vw}}

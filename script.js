@@ -614,6 +614,7 @@ function showPT(clone, g) {
   gsap.to(gl ? glCanvas : veil, { opacity: 0, duration: 0.6, ease: 'power1.out', onComplete: () => { done(); gsap.set(veil, { clearProps: 'clipPath', opacity: 0 }); } });
   const q = (s) => ptEl.querySelectorAll(s);
   gsap.fromTo([...q('.pt-tl'), ...q('.pt-tr')], { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.2, ease: 'power2.out' });
+  gsap.fromTo(q('.pt-whoimg'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1, delay: 0.4, ease: 'power2.out' });
   gsap.fromTo(q('.pt-title'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.0, delay: 0.3, ease: 'power2.out' });
   gsap.fromTo(q('.pt-portrait'), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.2, delay: 0.5, ease: 'power2.out' });
   gsap.fromTo(q('.pt-time'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 1.0, delay: 0.75, ease: 'power2.out' });
