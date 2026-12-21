@@ -379,6 +379,8 @@ function initGL() {
     if (texEx) texEx.anisotropy = 4;
     const texAi = window.AI_LOGO ? new THREE.TextureLoader().load(window.AI_LOGO.src) : null;
     if (texAi) texAi.anisotropy = 4;
+    const texPt = window.PT_LOGO ? new THREE.TextureLoader().load(window.PT_LOGO.src) : null;
+    if (texPt) texPt.anisotropy = 4;
     const mk = (seed, mul, order, shadow = false, frag = FRAG) => {
       const mat = new THREE.ShaderMaterial({
         vertexShader: VERT, fragmentShader: frag, transparent: true, depthWrite: false, side: THREE.DoubleSide,
@@ -413,10 +415,10 @@ function initGL() {
         renderer.render(scene, camera);
       },
       setLogo(which) {
-        const L = which === 'ex' ? window.EX_LOGO : which === 'ai' ? window.AI_LOGO : window.BH_LOGO; if (!L) return;
-        logo.material.uniforms.uTex.value = which === 'ex' ? texEx : which === 'ai' ? texAi : tex;
+        const L = which === 'ex' ? window.EX_LOGO : which === 'ai' ? window.AI_LOGO : which === 'pt' ? window.PT_LOGO : window.BH_LOGO; if (!L) return;
+        logo.material.uniforms.uTex.value = which === 'ex' ? texEx : which === 'ai' ? texAi : which === 'pt' ? texPt : tex;
         const viewH = 2 * Math.tan(THREE.MathUtils.degToRad(22.5)) * 0.55, viewW = viewH * (innerWidth / innerHeight);
-        const frac = innerWidth < 700 && which !== 'ex' ? (which === 'ai' ? 0.64 : 0.62) : L.width;
+        const frac = innerWidth < 700 && which !== 'ex' ? (which === 'ai' ? 0.64 : which === 'pt' ? 0.84 : 0.62) : L.width;
         const w = frac * viewW;
         logo.material.uniforms.uLogo.value.set(w, w / L.aspect, (L.cx - 0.5) * viewW, -(L.cy - 0.5) * viewH);
       },
@@ -490,8 +492,9 @@ function enter(i, ghostImg) {
 
   const bhFlow = i === 0 && gl && window.BH_LOGO;          // I - by_herline: cloth with the logo, then the black page
   const exFlow = i === 1 && gl && window.EX_LOGO;
-  const aiFlow = i === 2 && gl && window.AI_LOGO;                              // II - extaeasy: milk page torn out from under the cloth
-  const tl = gsap.timeline({ onComplete: () => (bhFlow ? showBH(clone, g) : exFlow ? showEX(clone, g) : aiFlow ? showAI(clone, g) : i === 3 ? showPT(clone, g) : showPage(i, clone, g)) });
+  const aiFlow = i === 2 && gl && window.AI_LOGO;
+  const ptFlow = i === 3 && gl && window.PT_LOGO;                              // II - extaeasy: milk page torn out from under the cloth
+  const tl = gsap.timeline({ onComplete: () => (bhFlow ? showBH(clone, g) : exFlow ? showEX(clone, g) : aiFlow ? showAI(clone, g) : ptFlow ? showPT(clone, g) : showPage(i, clone, g)) });
   gsap.set(stage, { transformOrigin: `${gx}px ${chest}px` });
   // the world leans in, the figure surges forward, the other things step aside
   tl.to(stage, { scale: 1.22, duration: 1.2, ease: 'power2.in' }, 0)
@@ -530,6 +533,18 @@ function enter(i, ghostImg) {
     Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0, logo: true });
     glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
     aiEl.style.overflow = 'hidden';                             // scroll stays locked during the whole transition
+    const u = { p: 0, flat: 0, logoA: 0 }, t0 = performance.now();
+    const draw = () => { gl.fx.logoA = u.logoA; gl.render(u.p, u.flat, (performance.now() - t0) / 1000); };
+    draw();
+    tl.to(u, { p: 1, duration: 0.75, ease: 'power1.in', onUpdate: draw }, 0)                  // 0.00-0.75 cloth flies in and fills the screen
+      .to(u, { logoA: 1, duration: 0.45, ease: 'power1.inOut', onUpdate: draw }, 0.25)       // the lettering unrolls with it
+      .to(u, { flat: 1, duration: 0.45, ease: 'sine.inOut', onUpdate: draw }, 0.5)           // folds relax, lettering settles dead centre
+      .to({}, { duration: 0.05 }, 1.4);
+  } else if (ptFlow) {                                        // IV - path: same cloth, the lettering is printed on its back
+    gl.setOrigin(gx, top + gh * 0.2, gh * 0.55, gh * 0.9); gl.setLogo('pt');
+    Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0, logo: true });
+    glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
+    ptEl.style.overflow = 'hidden';                             // scroll stays locked during the whole transition
     const u = { p: 0, flat: 0, logoA: 0 }, t0 = performance.now();
     const draw = () => { gl.fx.logoA = u.logoA; gl.render(u.p, u.flat, (performance.now() - t0) / 1000); };
     draw();
@@ -610,18 +625,16 @@ function showPT(clone, g) {
   gsap.set(stage, { clearProps: 'transform,transformOrigin' });
   gsap.set(marquee, { opacity: 1 });
   setActive(-1);
-  const done = () => { glCanvas.style.display = 'none'; state.busy = false; };
-  gsap.to(gl ? glCanvas : veil, { opacity: 0, duration: 0.6, ease: 'power1.out', onComplete: () => { done(); gsap.set(veil, { clearProps: 'clipPath', opacity: 0 }); } });
+  gsap.set(ptBack, { opacity: 0 });
+  gsap.to(glCanvas, { opacity: 0, duration: 0.3, ease: 'none', onComplete: () => {
+    glCanvas.style.display = 'none'; gl.fx.logo = false; Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0 });
+    ptEl.style.overflowY = 'auto'; state.busy = false;           // scroll opens at ~1.45s
+  } });
   const q = (s) => ptEl.querySelectorAll(s);
+  // «WHO AM I?» is already there: it was printed on the back of the cloth, so only the quiet frame fades in
   gsap.fromTo([...q('.pt-tl'), ...q('.pt-tr')], { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.2, ease: 'power2.out' });
-  gsap.fromTo(q('.pt-whoimg'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1, delay: 0.4, ease: 'power2.out' });
-  gsap.fromTo(q('.pt-title'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.0, delay: 0.3, ease: 'power2.out' });
-  gsap.fromTo(q('.pt-portrait'), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.2, delay: 0.5, ease: 'power2.out' });
-  gsap.fromTo(q('.pt-city'), { opacity: 0 }, { opacity: 0.75, duration: 0.9, delay: 0.95, ease: 'power2.out' });
-  gsap.fromTo(q('.pt-ig'), { opacity: 0 }, { opacity: 1, duration: 0.9, delay: 1.0, ease: 'power2.out' });
-  gsap.fromTo(q('.pt-time'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 1.0, delay: 0.75, ease: 'power2.out' });
-  gsap.fromTo(q('.pt-bc'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.8, ease: 'power2.out' });
-  gsap.to(ptBack, { opacity: 1, duration: 0.9, delay: 0.8 });
+  gsap.fromTo(q('.pt-bc'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.5, ease: 'power2.out' });
+  gsap.to(ptBack, { opacity: 1, duration: 0.9, delay: 0.5 });
 }
 
 function showPage(i, clone, g) {
