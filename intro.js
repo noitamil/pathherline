@@ -111,23 +111,23 @@ void main(){
     let tl = null;
     const START_AT = 1.7;
     function reset() {
-      gsap.set(bg, { filter: 'blur(8px)', scale: 1.0 });
+      gsap.set(bg, { filter: 'blur(0px)', scale: 1.0 });
       gsap.set(ghosts, { opacity: 0, filter: 'blur(16px)', y: 12 });
       gsap.set(shadows, { opacity: 0, scale: 0.9 });
       gsap.set(pairs, { opacity: 1, filter: 'blur(0px)' });   // PA TH is there from the very first frame
-      fog.density = 0.68; fog.clear = 0; fog.residual = 0.1;
+      fog.density = 0; fog.clear = 1; fog.residual = 0;      // no haze: the picture is sharp from the first frame
     }
     function play() {
       if (tl) tl.kill();
       reset(); if (typeof arm === 'function') arm();
       tl = gsap.timeline({ onComplete: () => { opts.onIntroComplete && opts.onIntroComplete(); } });
       const START = START_AT;                       // PATH fades and the fog starts to part at the same moment
-      const END = 5.2;                         // slower, calmer dispersal
+      const END = 4.0;                         // PATH leaves, the figures materialise
       const fade = (targets, vars, at) => tl.to(targets, vars, at);
 
       // 0–1.7  PATH simply stays, readable in the drifting fog
       // 1.7  it dissolves into the haze together with the fog parting, for good
-      fade(pairs, { opacity: 0, filter: 'blur(10px)', duration: 1.6, ease: 'sine.inOut' }, START);   // same moment the fog starts to part
+      fade(pairs, { opacity: 0, filter: 'blur(6px)', duration: 1.0, ease: 'sine.inOut' }, START);   // same moment the fog starts to part
       // 2.3–3.6  fog parts, picture sharpens, figures materialise
       fade(bg, { filter: 'blur(0px)', duration: END - START, ease: 'sine.inOut' }, START);
       fade(fog, { density: 0.0, clear: 1, duration: END - START, ease: 'sine.inOut' }, START);   // fog parts to both sides

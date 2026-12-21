@@ -28,9 +28,9 @@
 
 /* PATH title: P A in the 2nd arch, T H in the 3rd; anchored to the frame so it follows the picture */
 .pi-title{position:absolute;inset:0;pointer-events:none}
-.pi-pair{position:absolute;top:50.2%;display:flex;gap:.58em;transform:translate(-50%,-50%);
-  font:300 calc(var(--fh) * .105)/1 'Cormorant Garamond','Cinzel',Georgia,serif;
-  color:var(--milk);text-shadow:0 0 28px rgba(40,44,38,.25);opacity:0;will-change:opacity,filter}
+.pi-pair{position:absolute;top:50.2%;display:flex;gap:.06em;transform:translate(-50%,-50%);
+  font:900 calc(var(--fh) * .125)/1 'Arial Black','Helvetica Neue',Arial,sans-serif;letter-spacing:.02em;
+  color:var(--milk);text-shadow:0 2px 30px rgba(20,22,18,.45);opacity:0;will-change:opacity,filter}
 .pi-pair.path{left:50%}          /* PATH written as one word, centred on the middle pillar */
 
 .pi-replay{position:fixed;right:16px;bottom:14px;z-index:5;font:300 12px/1 'Cormorant Garamond',Georgia,serif;
