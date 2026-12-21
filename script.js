@@ -26,6 +26,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const hero = $('#hero'), stage = $('#stage'), track = $('#track');
 const marquee = $('#marquee'), mtrack = $('#mtrack');
 const page = $('#page'), glCanvas = $('#gl'), veil = $('#veil');
+const exEl = $('#ex'), exBack = $('#exBack'), exScroll = $('#exScroll'), exImg = $('#exImg');
 const bhEl = $('#bh'), bhScroll = $('#bhScroll'), bhBack = $('#bhBack');
 if (window.BH_LOGO) { $('#bhLogo').src = window.BH_LOGO.src; $('#itLogo').src = window.BH_LOGO.src; $('#s4Logo').src = window.BH_LOGO.src; }
 
@@ -479,7 +480,8 @@ function enter(i, ghostImg) {
   const g = ghostImg.closest('.g'); g.style.transition = 'none'; g.style.visibility = 'hidden';
 
   const bhFlow = i === 0 && gl && window.BH_LOGO;          // I - by_herline: cloth with the logo, then the black page
-  const tl = gsap.timeline({ onComplete: () => (bhFlow ? showBH(clone, g) : showPage(i, clone, g)) });
+  const exFlow = i === 1 && gl;                              // II - extaeasy: milk page torn out from under the cloth
+  const tl = gsap.timeline({ onComplete: () => (bhFlow ? showBH(clone, g) : exFlow ? showEX(clone, g) : showPage(i, clone, g)) });
   gsap.set(stage, { transformOrigin: `${gx}px ${chest}px` });
   // the world leans in, the figure surges forward, the other things step aside
   tl.to(stage, { scale: 1.22, duration: 1.2, ease: 'power2.in' }, 0)
@@ -501,6 +503,22 @@ function enter(i, ghostImg) {
       .to(u, { flat: 1, duration: 0.45, ease: 'sine.inOut', onUpdate: draw }, 0.5)           // folds relax, logo settles dead centre
       .to(u, { inv: 1, duration: 0.25, ease: 'sine.inOut', onUpdate: draw }, 1.15)           // 1.15-1.40 white -> black, ink -> white
       .to({}, { duration: 0.05 }, 1.4);                                                       // timeline ends at 1.45
+  } else if (exFlow) {
+    gl.setOrigin(gx, top + gh * 0.2, gh * 0.55, gh * 0.9);
+    Object.assign(gl.fx, { white: 1, inv: 0, logoA: 0, logo: false });
+    exEl.hidden = false; exEl.scrollTop = 0; exEl.style.overflow = 'hidden';     // the page already lies under the cloth; scroll locked
+    gsap.set(exImg, { y: 26, scale: 1.05 }); gsap.set([exScroll, exBack], { opacity: 0 });
+    glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
+    gsap.set(glCanvas, { y: 0, rotation: 0, transformOrigin: '100% 0%', filter: 'drop-shadow(0 24px 40px rgba(0,0,0,0))' });
+    const u = { p: 0 }, t0 = performance.now();
+    const draw = () => gl.render(u.p, 0, (performance.now() - t0) / 1000);
+    draw();
+    tl.to(u, { p: 1, duration: 0.55, ease: 'power1.in', onUpdate: draw }, 0.05)                 // 0.00-0.6 the sheet hits and covers the scene
+      .to({}, { duration: 1, onUpdate: draw }, 0.6)                                           // folds keep billowing while it is pulled away
+      .to(glCanvas, { filter: 'drop-shadow(0 24px 40px rgba(0,0,0,0.28))', duration: 0.2, ease: 'none' }, 0.55)
+      .to(glCanvas, { y: () => -state.vh * 1.25, x: () => state.vw * 0.08, rotation: -4, duration: 0.8, ease: 'power3.in' }, 0.6)   // 0.6-1.4 torn off upwards
+      .to(exImg, { y: 0, scale: 1, duration: 1.0, ease: 'power2.out' }, 0.75)                // the lettering settles as the sheet leaves
+      .to({}, { duration: 0.05 }, 1.45);
   } else if (gl) {
     gl.setOrigin(gx, top + gh * 0.2, gh * 0.55, gh * 0.9);
     glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
@@ -535,6 +553,19 @@ function showBH(clone, g) {
   $('#orderBot').classList.add('show');
 }
 
+function showEX(clone, g) {
+  hero.style.visibility = 'hidden'; state.paused = true;
+  clone.remove(); g.style.visibility = ''; g.style.transition = '';
+  gsap.set(stage, { clearProps: 'transform,transformOrigin' });
+  gsap.set(marquee, { opacity: 1 });
+  setActive(-1);
+  glCanvas.style.display = 'none'; gsap.set(glCanvas, { clearProps: 'transform,filter' });
+  exEl.style.overflowY = 'auto'; state.busy = false;             // vertical scroll opens at ~1.45s
+  gsap.to(exScroll, { opacity: 0.6, duration: 1, delay: 0.2 });
+  gsap.to(exBack, { opacity: 1, duration: 0.9, delay: 0.3 });
+  const ob = $('#orderBot'); ob.classList.add('show', 'dark');
+}
+
 function showPage(i, clone, g) {
   const p = PROJECTS[i];
   $('#pageNum').textContent = p.n;
@@ -564,6 +595,19 @@ $('#bhBack').addEventListener('click', () => {
     .to(veil, { opacity: 1, duration: 0.45, ease: 'power1.in' })
     .add(() => {
       bhEl.hidden = true; $('#orderBot').classList.remove('show'); hero.style.visibility = ''; state.paused = false; last = performance.now();
+    })
+    .set(veil, { background: '' })
+    .to(veil, { opacity: 0, duration: 0.9, ease: 'power1.out', onComplete: () => { state.busy = false; } });
+});
+
+exBack.addEventListener('click', () => {
+  if (state.busy) return;
+  state.busy = true; exEl.style.overflow = 'hidden';
+  gsap.set(veil, { clipPath: 'none', background: '#F3F1EC' });
+  gsap.timeline()
+    .to(veil, { opacity: 1, duration: 0.45, ease: 'power1.in' })
+    .add(() => {
+      exEl.hidden = true; $('#orderBot').classList.remove('show', 'dark'); hero.style.visibility = ''; state.paused = false; last = performance.now();
     })
     .set(veil, { background: '' })
     .to(veil, { opacity: 0, duration: 0.9, ease: 'power1.out', onComplete: () => { state.busy = false; } });

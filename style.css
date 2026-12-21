@@ -273,3 +273,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s4-backlink{right:1.6vw;gap:.7vw}
 .s4-backlink::before{width:1.8vw;height:.6vw}
 @media (max-width:767px){.s4-backlink{gap:10px}.s4-backlink::before{width:24px;height:8px}}
+
+/* ---------- II - extaeasy: milk hero under the cloth ---------- */
+.ex{position:fixed;inset:0;z-index:5;background:#F3F1EC;color:#0b0b0b;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.ex[hidden]{display:none}
+.ex-hero{position:relative;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center}
+.ex-img{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);width:100%;height:auto;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;will-change:transform}
+.ex-label{position:absolute;left:50%;top:30px;transform:translateX(-50%);font:300 12px/1 'Inter',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.ex-scroll{position:absolute;left:50%;bottom:26px;width:1px;height:34px;background:linear-gradient(#0b0b0b,rgba(11,11,11,0));opacity:0;animation:bhs 2.4s ease-in-out infinite}
+.bh-back.ex-back{color:#0b0b0b}
+.order-bot.ex-on{color:#0b0b0b;text-shadow:none}
+@media (max-width:767px){.ex-label{top:22px;font-size:10px}}
