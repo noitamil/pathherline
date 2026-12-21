@@ -28,7 +28,7 @@ const marquee = $('#marquee'), mtrack = $('#mtrack');
 const page = $('#page'), glCanvas = $('#gl'), veil = $('#veil');
 const exEl = $('#ex'), exBack = $('#exBack'), exScroll = $('#exScroll'), exImg = $('#exImg');
 const bhEl = $('#bh'), bhScroll = $('#bhScroll'), bhBack = $('#bhBack');
-if (window.EX_LOGO) $('#exMark').src = window.EX_LOGO.src;
+if (window.EX_MARK) $('#exMark').src = window.EX_MARK.src;
 if (window.BH_LOGO) { $('#bhLogo').src = window.BH_LOGO.src; $('#itLogo').src = window.BH_LOGO.src; $('#s4Logo').src = window.BH_LOGO.src; }
 
 const state = {
