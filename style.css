@@ -336,3 +336,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .pt-q{padding:14vh 22px 16vh}
   .pt-tools{flex-wrap:wrap;gap:14px 22px}
 }
+
+.ai-img{width:30vw;height:auto;user-select:none;-webkit-user-drag:none;will-change:transform}
+@media (max-width:767px){.ai-img{width:64vw}}

@@ -27,9 +27,11 @@ const hero = $('#hero'), stage = $('#stage'), track = $('#track');
 const marquee = $('#marquee'), mtrack = $('#mtrack');
 const page = $('#page'), glCanvas = $('#gl'), veil = $('#veil');
 const ptEl = $('#path'), ptBack = $('#ptBack');
+const aiEl = $('#ai'), aiBack = $('#aiBack'), aiScroll = $('#aiScroll');
 const exEl = $('#ex'), exBack = $('#exBack'), exScroll = $('#exScroll'), exImg = $('#exImg');
 const bhEl = $('#bh'), bhScroll = $('#bhScroll'), bhBack = $('#bhBack');
 if (window.EX_MARK) $('#exMark').src = window.EX_MARK.src;
+if (window.AI_LOGO) { $('#aiImg').src = window.AI_LOGO.src; $('#aiMark').src = window.AI_LOGO.src; }
 if (window.BH_LOGO) { $('#bhLogo').src = window.BH_LOGO.src; $('#itLogo').src = window.BH_LOGO.src; $('#s4Logo').src = window.BH_LOGO.src; }
 
 const state = {
@@ -375,6 +377,8 @@ function initGL() {
     if (tex) tex.anisotropy = 4;
     const texEx = window.EX_LOGO ? new THREE.TextureLoader().load(window.EX_LOGO.src) : null;
     if (texEx) texEx.anisotropy = 4;
+    const texAi = window.AI_LOGO ? new THREE.TextureLoader().load(window.AI_LOGO.src) : null;
+    if (texAi) texAi.anisotropy = 4;
     const mk = (seed, mul, order, shadow = false, frag = FRAG) => {
       const mat = new THREE.ShaderMaterial({
         vertexShader: VERT, fragmentShader: frag, transparent: true, depthWrite: false, side: THREE.DoubleSide,
@@ -409,10 +413,10 @@ function initGL() {
         renderer.render(scene, camera);
       },
       setLogo(which) {
-        const L = which === 'ex' ? window.EX_LOGO : window.BH_LOGO; if (!L) return;
-        logo.material.uniforms.uTex.value = which === 'ex' ? texEx : tex;
+        const L = which === 'ex' ? window.EX_LOGO : which === 'ai' ? window.AI_LOGO : window.BH_LOGO; if (!L) return;
+        logo.material.uniforms.uTex.value = which === 'ex' ? texEx : which === 'ai' ? texAi : tex;
         const viewH = 2 * Math.tan(THREE.MathUtils.degToRad(22.5)) * 0.55, viewW = viewH * (innerWidth / innerHeight);
-        const frac = innerWidth < 700 && which !== 'ex' ? 0.62 : L.width;
+        const frac = innerWidth < 700 && which !== 'ex' ? (which === 'ai' ? 0.64 : 0.62) : L.width;
         const w = frac * viewW;
         logo.material.uniforms.uLogo.value.set(w, w / L.aspect, (L.cx - 0.5) * viewW, -(L.cy - 0.5) * viewH);
       },
@@ -485,8 +489,9 @@ function enter(i, ghostImg) {
   const g = ghostImg.closest('.g'); g.style.transition = 'none'; g.style.visibility = 'hidden';
 
   const bhFlow = i === 0 && gl && window.BH_LOGO;          // I - by_herline: cloth with the logo, then the black page
-  const exFlow = i === 1 && gl && window.EX_LOGO;                              // II - extaeasy: milk page torn out from under the cloth
-  const tl = gsap.timeline({ onComplete: () => (bhFlow ? showBH(clone, g) : exFlow ? showEX(clone, g) : i === 3 ? showPT(clone, g) : showPage(i, clone, g)) });
+  const exFlow = i === 1 && gl && window.EX_LOGO;
+  const aiFlow = i === 2 && gl && window.AI_LOGO;                              // II - extaeasy: milk page torn out from under the cloth
+  const tl = gsap.timeline({ onComplete: () => (bhFlow ? showBH(clone, g) : exFlow ? showEX(clone, g) : aiFlow ? showAI(clone, g) : i === 3 ? showPT(clone, g) : showPage(i, clone, g)) });
   gsap.set(stage, { transformOrigin: `${gx}px ${chest}px` });
   // the world leans in, the figure surges forward, the other things step aside
   tl.to(stage, { scale: 1.22, duration: 1.2, ease: 'power2.in' }, 0)
@@ -513,6 +518,18 @@ function enter(i, ghostImg) {
     Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0, logo: true });
     glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
     exEl.style.overflow = 'hidden';                             // scroll stays locked during the whole transition
+    const u = { p: 0, flat: 0, logoA: 0 }, t0 = performance.now();
+    const draw = () => { gl.fx.logoA = u.logoA; gl.render(u.p, u.flat, (performance.now() - t0) / 1000); };
+    draw();
+    tl.to(u, { p: 1, duration: 0.75, ease: 'power1.in', onUpdate: draw }, 0)                  // 0.00-0.75 cloth flies in and fills the screen
+      .to(u, { logoA: 1, duration: 0.45, ease: 'power1.inOut', onUpdate: draw }, 0.25)       // the lettering unrolls with it
+      .to(u, { flat: 1, duration: 0.45, ease: 'sine.inOut', onUpdate: draw }, 0.5)           // folds relax, lettering settles dead centre
+      .to({}, { duration: 0.05 }, 1.4);
+  } else if (aiFlow) {                                        // III - aiuta: same cloth, the lettering is printed on its back
+    gl.setOrigin(gx, top + gh * 0.2, gh * 0.55, gh * 0.9); gl.setLogo('ai');
+    Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0, logo: true });
+    glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
+    aiEl.style.overflow = 'hidden';                             // scroll stays locked during the whole transition
     const u = { p: 0, flat: 0, logoA: 0 }, t0 = performance.now();
     const draw = () => { gl.fx.logoA = u.logoA; gl.render(u.p, u.flat, (performance.now() - t0) / 1000); };
     draw();
@@ -568,6 +585,22 @@ function showEX(clone, g) {
   } });
   gsap.to(exScroll, { opacity: 0.6, duration: 1.0, delay: 0.25 });
   gsap.to(exBack, { opacity: 1, duration: 0.9, delay: 0.4 });
+}
+
+function showAI(clone, g) {
+  aiEl.hidden = false; aiEl.scrollTop = 0;
+  hero.style.visibility = 'hidden'; state.paused = true;
+  clone.remove(); g.style.visibility = ''; g.style.transition = '';
+  gsap.set(stage, { clearProps: 'transform,transformOrigin' });
+  gsap.set(marquee, { opacity: 1 });
+  setActive(-1);
+  gsap.set([aiScroll, aiBack], { opacity: 0 });
+  gsap.to(glCanvas, { opacity: 0, duration: 0.3, ease: 'none', onComplete: () => {
+    glCanvas.style.display = 'none'; gl.fx.logo = false; Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0 });
+    aiEl.style.overflowY = 'auto'; state.busy = false;           // vertical scroll is open from 1.45s
+  } });
+  gsap.to(aiScroll, { opacity: 0.6, duration: 1.0, delay: 0.25 });
+  gsap.to(aiBack, { opacity: 1, duration: 0.9, delay: 0.4 });
 }
 
 function showPT(clone, g) {
@@ -629,6 +662,19 @@ exBack.addEventListener('click', () => {
     .to(veil, { opacity: 1, duration: 0.45, ease: 'power1.in' })
     .add(() => {
       exEl.hidden = true; $('#orderBot').classList.remove('show', 'dark'); hero.style.visibility = ''; state.paused = false; last = performance.now();
+    })
+    .set(veil, { background: '' })
+    .to(veil, { opacity: 0, duration: 0.9, ease: 'power1.out', onComplete: () => { state.busy = false; } });
+});
+
+aiBack.addEventListener('click', () => {
+  if (state.busy) return;
+  state.busy = true; aiEl.style.overflow = 'hidden';
+  gsap.set(veil, { clipPath: 'none', background: '#F3F1EC' });
+  gsap.timeline()
+    .to(veil, { opacity: 1, duration: 0.45, ease: 'power1.in' })
+    .add(() => {
+      aiEl.hidden = true; $('#orderBot').classList.remove('show', 'dark'); hero.style.visibility = ''; state.paused = false; last = performance.now();
     })
     .set(veil, { background: '' })
     .to(veil, { opacity: 0, duration: 0.9, ease: 'power1.out', onComplete: () => { state.busy = false; } });
