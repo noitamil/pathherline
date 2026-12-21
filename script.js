@@ -710,10 +710,18 @@ ptBack.addEventListener('click', () => {
   };
   const go = (d) => { ans[k] = el.a.value; save(); k = Math.max(0, Math.min(Q.length - 1, k + d)); save(); show(); };
   const entry = () => { ans[k] = el.a.value; return Q.map((q, i) => q + '\n' + ((ans[i] || '').trim() || '—')).join('\n\n'); };
+  const finish = () => {
+    ans[k] = el.a.value; save();
+    const box = $('#ptQ'); box.classList.add('done'); el.c.textContent = ''; el.q.textContent = 'Think deeper.';
+    setTimeout(() => {
+      ptEl.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => { k = 0; save(); box.classList.remove('done'); show(); }, 1200);
+    }, 1900);
+  };
   el.a.addEventListener('input', () => { ans[k] = el.a.value; save(); grow(); });
-  el.a.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (k < Q.length - 1) go(1); else { ans[k] = el.a.value; save(); } } });
+  el.a.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (k < Q.length - 1) go(1); else finish(); } });
   el.prev.addEventListener('click', () => go(-1));
-  el.next.addEventListener('click', () => go(1));
+  el.next.addEventListener('click', () => (k === Q.length - 1 ? finish() : go(1)));
   const flash = (b, t) => { const o = b.textContent; b.textContent = t; setTimeout(() => (b.textContent = o), 1400); };
   $('#ptCopy').addEventListener('click', async (e) => {
     const b = e.currentTarget, t = entry();

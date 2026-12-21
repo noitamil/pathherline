@@ -346,3 +346,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .pt-ig{margin-top:1.2svh;font:400 clamp(12px,.95vw,18px)/1 var(--serif);letter-spacing:.24em;padding-left:.24em;color:#141413;text-decoration:none;border-bottom:1px solid rgba(20,20,19,.45);padding-bottom:4px;transition:border-color .3s,opacity .3s}
 .pt-ig:hover{border-bottom-color:#141413}
+
+.pt-nav button{font-weight:600;font-size:15px;letter-spacing:.14em}
+.pt-q-in .pt-question{transition:opacity .6s}
+.pt-q.done .pt-answer,.pt-q.done .pt-nav,.pt-q.done .pt-tools,.pt-q.done .pt-hint{opacity:0;pointer-events:none;transition:opacity .5s}
+.pt-q.done .pt-question{font-size:clamp(28px,4vw,64px);text-align:center}
+@media (max-width:767px){.pt-nav button{font-size:14px}}
