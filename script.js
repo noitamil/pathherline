@@ -26,6 +26,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const hero = $('#hero'), stage = $('#stage'), track = $('#track');
 const marquee = $('#marquee'), mtrack = $('#mtrack');
 const page = $('#page'), glCanvas = $('#gl'), veil = $('#veil');
+const ptEl = $('#path'), ptBack = $('#ptBack');
 const exEl = $('#ex'), exBack = $('#exBack'), exScroll = $('#exScroll'), exImg = $('#exImg');
 const bhEl = $('#bh'), bhScroll = $('#bhScroll'), bhBack = $('#bhBack');
 if (window.EX_MARK) $('#exMark').src = window.EX_MARK.src;
@@ -485,7 +486,7 @@ function enter(i, ghostImg) {
 
   const bhFlow = i === 0 && gl && window.BH_LOGO;          // I - by_herline: cloth with the logo, then the black page
   const exFlow = i === 1 && gl && window.EX_LOGO;                              // II - extaeasy: milk page torn out from under the cloth
-  const tl = gsap.timeline({ onComplete: () => (bhFlow ? showBH(clone, g) : exFlow ? showEX(clone, g) : showPage(i, clone, g)) });
+  const tl = gsap.timeline({ onComplete: () => (bhFlow ? showBH(clone, g) : exFlow ? showEX(clone, g) : i === 3 ? showPT(clone, g) : showPage(i, clone, g)) });
   gsap.set(stage, { transformOrigin: `${gx}px ${chest}px` });
   // the world leans in, the figure surges forward, the other things step aside
   tl.to(stage, { scale: 1.22, duration: 1.2, ease: 'power2.in' }, 0)
@@ -567,7 +568,23 @@ function showEX(clone, g) {
   } });
   gsap.to(exScroll, { opacity: 0.6, duration: 1.0, delay: 0.25 });
   gsap.to(exBack, { opacity: 1, duration: 0.9, delay: 0.4 });
-  $('#orderBot').classList.add('show', 'dark');
+}
+
+function showPT(clone, g) {
+  ptEl.hidden = false; ptEl.scrollTop = 0;
+  hero.style.visibility = 'hidden'; state.paused = true;
+  clone.remove(); g.style.visibility = ''; g.style.transition = '';
+  gsap.set(stage, { clearProps: 'transform,transformOrigin' });
+  gsap.set(marquee, { opacity: 1 });
+  setActive(-1);
+  const done = () => { glCanvas.style.display = 'none'; state.busy = false; };
+  gsap.to(gl ? glCanvas : veil, { opacity: 0, duration: 0.6, ease: 'power1.out', onComplete: () => { done(); gsap.set(veil, { clearProps: 'clipPath', opacity: 0 }); } });
+  const q = (s) => ptEl.querySelectorAll(s);
+  gsap.fromTo([...q('.pt-tl'), ...q('.pt-tr')], { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.2, ease: 'power2.out' });
+  gsap.fromTo(q('.pt-title'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.0, delay: 0.3, ease: 'power2.out' });
+  gsap.fromTo(q('.pt-mary'), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.2, delay: 0.5, ease: 'power2.out' });
+  gsap.fromTo(q('.pt-bc'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.8, ease: 'power2.out' });
+  gsap.to(ptBack, { opacity: 1, duration: 0.9, delay: 0.8 });
 }
 
 function showPage(i, clone, g) {
@@ -616,6 +633,54 @@ exBack.addEventListener('click', () => {
     .set(veil, { background: '' })
     .to(veil, { opacity: 0, duration: 0.9, ease: 'power1.out', onComplete: () => { state.busy = false; } });
 });
+
+ptBack.addEventListener('click', () => {
+  if (state.busy) return;
+  state.busy = true;
+  gsap.set(veil, { clipPath: 'none', background: '#F3F2EE' });
+  gsap.timeline()
+    .to(veil, { opacity: 1, duration: 0.45, ease: 'power1.in' })
+    .add(() => { ptEl.hidden = true; gsap.set(ptBack, { opacity: 0 }); hero.style.visibility = ''; state.paused = false; last = performance.now(); })
+    .set(veil, { background: '' })
+    .to(veil, { opacity: 0, duration: 0.9, ease: 'power1.out', onComplete: () => { state.busy = false; } });
+});
+
+/* PATH: questions, answers kept in localStorage */
+(function () {
+  const Q = (window.QUESTIONS && window.QUESTIONS.length) ? window.QUESTIONS : ['Who am I?'];
+  const KEY = 'path.whoami.v1';
+  let store = {}; try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  let k = Math.min(+store.k || 0, Q.length - 1); const ans = store.a || {};
+  const el = { c: $('#ptCount'), q: $('#ptQuestion'), a: $('#ptAnswer'), prev: $('#ptPrev'), next: $('#ptNext') };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ k, a: ans })); } catch (e) {} };
+  const grow = () => { el.a.style.height = 'auto'; el.a.style.height = el.a.scrollHeight + 'px'; };
+  const show = () => {
+    el.c.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(Q.length).padStart(2, '0');
+    el.q.textContent = Q[k]; el.a.value = ans[k] || ''; grow();
+    el.prev.disabled = k === 0; el.next.textContent = k === Q.length - 1 ? 'Finish ✓' : 'Next →';
+  };
+  const go = (d) => { ans[k] = el.a.value; save(); k = Math.max(0, Math.min(Q.length - 1, k + d)); save(); show(); };
+  const entry = () => { ans[k] = el.a.value; return Q.map((q, i) => q + '\n' + ((ans[i] || '').trim() || '—')).join('\n\n'); };
+  el.a.addEventListener('input', () => { ans[k] = el.a.value; save(); grow(); });
+  el.a.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (k < Q.length - 1) go(1); else { ans[k] = el.a.value; save(); } } });
+  el.prev.addEventListener('click', () => go(-1));
+  el.next.addEventListener('click', () => go(1));
+  const flash = (b, t) => { const o = b.textContent; b.textContent = t; setTimeout(() => (b.textContent = o), 1400); };
+  $('#ptCopy').addEventListener('click', async (e) => {
+    const b = e.currentTarget, t = entry();
+    try { await navigator.clipboard.writeText(t); } catch (err) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    flash(b, 'Copied');
+  });
+  $('#ptSave').addEventListener('click', () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([entry()], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'who-am-i.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 500);
+  });
+  $('#ptClear').addEventListener('click', (e) => {
+    if (!confirm('Erase all your answers on this device?')) return;
+    for (const x in ans) delete ans[x]; k = 0; save(); show();
+  });
+  show();
+})();
 
 $('#back').addEventListener('click', () => {
   if (state.busy) return;
