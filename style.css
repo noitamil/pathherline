@@ -352,3 +352,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pt-q.done .pt-answer,.pt-q.done .pt-nav,.pt-q.done .pt-tools,.pt-q.done .pt-hint{opacity:0;pointer-events:none;transition:opacity .5s}
 .pt-q.done .pt-question{font-size:clamp(28px,4vw,64px);text-align:center}
 @media (max-width:767px){.pt-nav button{font-size:14px}}
+
+.pt-city{margin:3.2svh 0 0;font:400 clamp(12px,.95vw,18px)/1 var(--serif);letter-spacing:.32em;padding-left:.32em;color:#141413;opacity:.75}
+.pt-city+.pt-ig{margin-top:1.8svh}
+
+.pt-meta{display:flex;align-items:baseline;justify-content:center;gap:3.2em;margin-top:2.6svh;flex-wrap:wrap;font-size:clamp(12px,.95vw,18px)}
+.pt-meta .pt-city,.pt-meta .pt-ig{margin:0;font-size:1em}
+.pt-stack{padding-bottom:12svh;gap:6svh}
+.pt-portrait{height:41svh}
+@media (max-width:767px){.pt-meta{gap:1.4em 2em;flex-direction:column;align-items:center}.pt-stack{padding-bottom:16svh}}
+.pt-stack{padding-top:10.5svh;padding-bottom:11svh;gap:4.6svh}
+.pt-meta{margin-top:2svh}
+@media (max-width:767px){.pt-stack{padding-top:12svh;padding-bottom:16svh;gap:5svh}}
