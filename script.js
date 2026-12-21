@@ -714,8 +714,8 @@ ptBack.addEventListener('click', () => {
     ans[k] = el.a.value; save();
     const box = $('#ptQ'); box.classList.add('done'); el.c.textContent = ''; el.q.textContent = 'Think deeper.';
     setTimeout(() => {
-      ptEl.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => { k = 0; save(); box.classList.remove('done'); show(); }, 1200);
+      ptBack.click();                                           // same fade as «back to arches»: straight to the arches
+      setTimeout(() => { k = 0; save(); box.classList.remove('done'); show(); ptEl.scrollTop = 0; }, 1200);
     }, 1900);
   };
   el.a.addEventListener('input', () => { ans[k] = el.a.value; save(); grow(); });
