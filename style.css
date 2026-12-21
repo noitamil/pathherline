@@ -279,8 +279,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ex[hidden]{display:none}
 .ex-hero{position:relative;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center}
 .ex-img{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);width:100%;height:auto;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;will-change:transform}
-.ex-label{position:absolute;left:50%;top:30px;transform:translateX(-50%);font:300 12px/1 'Inter',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
 .ex-scroll{position:absolute;left:50%;bottom:26px;width:1px;height:34px;background:linear-gradient(#0b0b0b,rgba(11,11,11,0));opacity:0;animation:bhs 2.4s ease-in-out infinite}
 .bh-back.ex-back{color:#0b0b0b}
 .order-bot.ex-on{color:#0b0b0b;text-shadow:none}
-@media (max-width:767px){.ex-label{top:22px;font-size:10px}}
+
+.bh-back.ex-back{top:auto;bottom:26px;left:36px}
+.ex-pitch{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:14vh 5vw;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#141413}
+.ex-brand{position:absolute;left:2.85vw;top:3.2vw;margin:0;display:flex;align-items:flex-end;gap:.2vw}
+.ex-brand img{width:11.7vw;height:auto;display:block}
+.ex-brand i{width:.55vw;height:.55vw;background:#141413;margin-bottom:.5vw}
+.ex-copy{text-align:center;font-size:clamp(12.5px,1.9vw,40px);line-height:1.3;letter-spacing:-.005em}
+.ex-copy h2{font-weight:600;font-size:1em;margin:2.1em 0 .7em;letter-spacing:-.01em}
+.ex-copy h2:first-child{margin-top:0}
+.ex-copy p{margin:0 0 .55em;font-weight:400}
+.ex-copy a{font-weight:600;color:inherit;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.18em}
+.ex-bar{display:inline-block;width:.07em;height:1.05em;background:currentColor;vertical-align:-.18em;margin:0 .5em}
+@media (max-width:767px){
+  .bh-back.ex-back{left:16px;bottom:20px}
+  .ex-pitch{padding:110px 22px 120px}
+  .ex-brand{left:20px;top:26px}.ex-brand img{width:34vw}.ex-brand i{width:6px;height:6px;margin-bottom:2px}
+  .ex-copy{font-size:13.5px}.ex-copy br{display:none}
+}
