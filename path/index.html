@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Path, Milana Kanunnikova</title>
+<meta name="description" content="The Path page of Milana Kanunnikova's personal site: a scroll story from XXIV to XXVI in black and white. A chrome 3D sword leads the reader, standing in for letters, landing on a painted top and finally diving through running code. Looping clips play beside the parts they belong to.">
+<style>
+@font-face{font-family:Archivo;src:url(font/archivo.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Cormorant;src:url(font/cormorant-garamond-latin-wght-normal.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:Cormorant;src:url(font/cormorant-garamond-cyrillic-wght-normal.woff2);font-weight:300 700;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Cormorant;src:url(font/cormorant-garamond-latin-wght-italic.woff2);font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(font/inter-600.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:PlexMono;src:url(font/plex-mono.woff2);font-display:swap}
+:root{color-scheme:light;--p:#f2f2ed;--k:#000;--m:clamp(18px,2.1vw,56px)}
+*{box-sizing:border-box;min-width:0}html{background:#000}
+body{margin:0;background:var(--p);color:var(--k);font:500 clamp(22px,2.05vw,42px)/1.3 Cormorant,Georgia,serif;overflow-x:clip}main{overflow-x:clip}
+h1,h2,h3,.big{font:900 1em/.95 Archivo,"Arial Black",sans-serif;font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;margin:0}
+p{margin:0;max-width:24em;text-wrap:pretty}.row p,.row h3,.lim,.film,.alone p{position:relative;z-index:3}p+p{margin-top:.9em}img,video{display:block;width:100%}a{color:inherit}
+section{position:relative;padding:0 var(--m)}.blk{background:#000;color:var(--p)}
+.sm{font-size:clamp(17px,1.15vw,22px)}:focus-visible{outline:2px solid;outline-offset:6px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.k{display:block;pointer-events:none}.nogl .k:not(.off){background:url(media/dagger-chrome.webp) center/contain no-repeat;rotate:var(--r,0deg)}
+.mono{filter:grayscale(1) brightness(1.35) contrast(1.08);transition:filter .5s}.mono:hover{filter:none}
+.row{display:grid;grid-template-columns:1fr 24vw 1fr;align-items:center;min-height:100vh}.row>.k{height:86vh}
+.year{font-size:clamp(76px,17vw,340px);line-height:.8}
+.film{display:inline-flex;gap:.5em;align-items:baseline;margin-top:1.1em;font-weight:600;text-underline-offset:.2em}
+canvas.fade{display:block;width:100%;height:110vh}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:32px;padding-block:72px;min-height:0}.row>.k{height:58vh}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><!-- arriving from the arches: continue the cloth transition -->
+<style>.arrive::after{content:"";position:fixed;inset:0;z-index:99;background:#000000;pointer-events:none;animation:arrive .7s .05s ease-out both}@keyframes arrive{to{opacity:0}}@media(prefers-reduced-motion:reduce){.arrive::after{display:none}}</style>
+<script>try{if(sessionStorage.getItem('fromArches')){sessionStorage.removeItem('fromArches');document.documentElement.classList.add('arrive')}}catch(e){}</script>
+</head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;padding:calc(var(--m)*.95) var(--m);mix-blend-mode:difference;color:#fff;font-size:clamp(17px,1.3vw,26px);line-height:1;pointer-events:none}nav b{font-weight:600;letter-spacing:.2em;font-size:1.15em}
+.hero{height:100vh;height:100svh;display:grid;place-items:center;overflow:clip}.hero h2{font-size:8.6vw;display:flex;align-items:baseline;white-space:nowrap}.hero .slot{position:relative;display:inline-block;width:.62em;height:.7em;margin-left:.16em}.hero .slot .k{position:absolute;left:50%;translate:-50% 0;height:64vh;width:27vh;bottom:calc(.35em - 25vh)}
+.foot{position:absolute;inset:auto var(--m) var(--m);display:grid;grid-template-columns:1fr auto 1fr;font-size:clamp(17px,1.2vw,24px);line-height:1;letter-spacing:.06em}.foot a{grid-column:3;justify-self:end;font-weight:700;text-decoration:none;padding:12px 0;white-space:nowrap}.foot span{grid-column:2;padding:12px 0}
+@media(max-width:760px){.hero h2{font-size:12.6vw}.hero .slot .k{height:56vh;width:23vh;bottom:calc(.35em - 22vh)}.foot span{display:none}}</style>
+<nav><b>MY PATH</b><span>04 / 04</span></nav>
+<main>
+<style>.open{position:relative}.cover{position:sticky;top:0;height:100vh;height:100svh;padding:0;color:#fff;overflow:clip;display:flex;flex-direction:column;justify-content:space-between;background:#2a0010}.cover img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:52% 22%}.cover::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(#0000,#0009)}.cover ul{z-index:1}.cover h1{position:relative;font-size:6.15vw;letter-spacing:0;line-height:1;white-space:nowrap;padding:calc(var(--m)*.9) var(--m) 0}.cover ul{position:relative;list-style:none;margin:0;padding:0 var(--m) calc(var(--m)*1.1);display:flex;justify-content:space-between;gap:1em;font:600 clamp(12px,1.38vw,36px)/1.2 Inter,Arial,sans-serif;text-transform:uppercase}.cover li+li::before{content:"·";margin-right:1.6em}.open .hero{background:var(--p);z-index:1}nav{transition:opacity .3s}nav.off{opacity:0}
+@media(max-width:760px){.cover h1{font-size:9vw;white-space:normal;line-height:.95;padding-top:28px}.cover ul{flex-direction:column;gap:.35em;font-size:16px;padding-bottom:28px;text-shadow:0 0 12px #000}.cover li+li::before{content:none}}</style>
+<div class="open"><section class="cover" id="cover"><img src="media/cover.jpg" alt="Milana against a red velvet curtain, hands to her face"><h1>Milana Kanunnikova</h1><ul><li>Moved abroad at 17</li><li>Launched clothes brand at 18</li><li>Started to work at startups at 19</li><li>20 - smth bigger</li></ul></section>
+<section class="hero"><h2 class="who" aria-label="Who am I?"><span aria-hidden="true">Who&nbsp;</span><span aria-hidden="true">am<i class="slot"><i class="k" data-turn="0"></i></i>?</span></h2><div class="foot"><span>IV — MY PATH</span><a data-link="arches" href="#">← BACK TO ARCHES</a></div></section></div>
+
+<style>.intro p{font-size:clamp(34px,3.7vw,72px);line-height:1.08;max-width:11em}.intro .r{justify-self:end}</style>
+<section class="row intro"><p>I am Milana,</p><i class="k" data-turn="1"></i><p class="r">and I am terribly hungry for life, knowledge and success.</p></section>
+
+<style>.y24 figure{margin:0}.y24 .door{width:min(100%,25vw);justify-self:end}.clip{position:relative;display:block;width:100%;max-width:38vw;overflow:hidden}.clip .mono{filter:grayscale(1) brightness(1.75) contrast(1.2)}.clip:hover .mono,.clip:focus-visible .mono{filter:none}.clip{z-index:3}.y24 h2{padding-top:12vh}.y24 .house{width:min(100%,34vw)}.lim{font-size:clamp(34px,3.7vw,72px);line-height:1.05}.noone{display:grid;grid-template-columns:auto 1fr auto;align-items:center;min-height:100vh}.noone .big{font-size:12vw}.noone .h{position:relative;height:20vw}.noone .k{position:absolute;left:50%;top:50%;height:38vw;width:16vw;translate:-50% -50%;--r:-90deg}
+@media(max-width:760px){.clip{max-width:none}.y24 .door{width:72vw;justify-self:start}.y24 .house{width:100%}.noone{grid-template-columns:1fr;align-content:center;gap:0}.noone .big{font-size:27vw}.noone .big:last-child{justify-self:end}.noone .h{height:44vw}.noone .k{height:84vw;width:36vw}}</style>
+<section class="y24"><h2 class="year">XXIV</h2></section>
+<section class="row y24"><div><p>I am 17. I left school, moved to Europe alone and started a new chapter there.</p></div><i class="k" data-turn="2"></i><video class="mono" src="media/door.mp4" poster="media/door.jpg" muted loop playsinline preload="none" aria-label="Milana leaning in an arched doorway, then turning to the door" style="max-width:25vw;min-width:min(260px,72vw)"></video></section>
+<section class="row y24"><a class="clip" data-link="film17" aria-label="Watch Existentional Intersection №XVII on YouTube"><video class="mono" src="media/film17.mp4" poster="media/film17.jpg" muted loop playsinline preload="none"></video></a><i class="k" data-turn="3"></i><div><p>Before that I shot a mini film,</p><h3 style="font-size:clamp(28px,2.7vw,56px);margin:.5em 0">Existentional Intersection №XVII</h3><a class="film" data-link="film17">Watch the film</a></div></section>
+<section class="row y24"><div><p>It is about how it feels to be</p><p class="lim" lang="ru">«ещё не здесь, но уже не там»</p><p><i>not here yet, but no longer there,</i></p></div><i class="k" data-turn="3.5"></i><img class="house" src="media/house.webp" alt="A figure in a long black dress in front of an abandoned house"></section>
+<section class="y24"><p>understanding that now you are</p><div class="noone" role="img" aria-label="No-one"><span class="big">No</span><div class="h"><i class="k" data-rot="90" data-turn="4"></i></div><span class="big">one</span></div></section>
+<canvas class="fade" data-from="#f2f2ed" data-to="#000000" aria-hidden="true"></canvas>
+
+<style>.dark h2{padding-top:4vh}.alone{min-height:75vh;display:flex;align-items:center}.alone:nth-of-type(even){justify-content:flex-end}.alone p{font-size:clamp(26px,2.3vw,44px)}.mth{font-size:clamp(44px,7vw,140px)}.tank{position:relative;margin:0;width:min(100%,60vh);aspect-ratio:980/1460;justify-self:center}.tank img{position:absolute;inset:0;height:100%}.tank .ink{opacity:0}.nogl .tank .ink{opacity:1}.tank .k{position:absolute;left:53.5%;top:47.5%;height:66.7%;width:28%;translate:-50% -50%;--r:-2deg}.draw{display:grid;grid-template-columns:1fr auto 1fr;gap:4vw;align-items:center;min-height:110vh}.draw .tank{width:60vh}.candle{width:clamp(70px,8vw,150px);justify-self:end}
+@media(max-width:760px){.draw{grid-template-columns:1fr;padding-block:80px}.draw .tank{width:100%}.alone{min-height:52vh}}</style>
+<section class="blk dark"><h2 class="year">XXV</h2></section>
+<section class="row blk dark"><div><h3 class="mth">Jan – Feb</h3><p style="margin-top:1em">First half-year of emigration. Quite depressive.</p></div><i class="k" data-turn="4.5" data-o=".28"></i><img class="candle" style="justify-self:center" src="media/candle-halftone.webp" alt="A single candle in the dark"></section>
+<section class="blk"><div class="alone"><p>I didn’t have any friends.</p></div><div class="alone" style="justify-content:flex-end"><p>I didn’t speak with people irl.</p></div></section>
+<section class="draw blk"><p class="lim" style="justify-self:end">I started to draw on clothes.</p><figure class="tank"><img src="media/tank-blank.jpg" alt=""><img class="ink" id="ink" src="media/tank.jpg" alt="Black tank top with a hand-painted white sword"><i class="k off" data-rot="2" data-turn="6" data-land></i></figure><span></span></section>
+
+<style>.march{min-height:100vh;display:grid;align-content:center;gap:4vh}.march .lim{max-width:14em}.fly{position:relative;min-height:max(140vh,calc(25vh + 72vw));overflow:clip}.fly .city{position:absolute;inset:25vh 0 0;height:calc(100% - 25vh);object-fit:cover;object-position:38% 100%;-webkit-mask:linear-gradient(#0000,#000 22%,#000 80%,#0000);mask:linear-gradient(#0000,#000 22%,#000 80%,#0000)}.fly .t{position:relative;padding-top:14vh;font-size:clamp(44px,8.6vw,170px)}.fly .k{position:absolute;right:16vw;top:50%;height:60vh;width:25vh;--r:-62deg}.made{display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;align-items:center;padding-block:14vh}.made ul{list-style:none;margin:0 0 1.2em;padding:0;font-size:clamp(34px,5vw,104px)}.made li{line-height:1.02}.made img{max-width:34vw;justify-self:end}.made p,.made img{position:relative;z-index:3}
+@media(max-width:760px){.made{grid-template-columns:1fr}.made ul{font-size:7.9vw}.made img{max-width:none}.fly .k{right:22vw;height:46vh}}</style>
+<section class="blk march"><h3 class="mth">March</h3><p class="lim">Decided that people should wear it.</p><i class="k off" data-turn="6" data-o="0" style="height:10vh;width:10vh"></i></section>
+<section class="blk fly"><img class="city" src="media/tbilisi.jpg" alt="Tbilisi at night from above"><h3 class="t">Flew to Tbilisi, launched the company</h3><i class="k" data-rot="62" data-turn="7"></i></section>
+<section class="blk made"><div><ul class="big"><li>Labels</li><li>Design</li><li>Fabric</li><li>Manufacturing</li></ul><p>Started to collaborate with <a href="https://www.instagram.com/linia_market/" target="_blank" rel="noopener" style="text-underline-offset:.2em">linia_market</a>.</p><p>Hundreds of my t-shirts and tops are sold in Moscow and Saint P.</p></div><img src="media/angel-top.jpg" alt="Black high-neck top with a pair of white wings"></section>
+<canvas class="fade" data-from="#000000" data-to="#f2f2ed" aria-hidden="true"></canvas>
+
+<style>.acts{display:grid;gap:clamp(56px,9vw,150px);padding-block:8vh 16vh}.act{display:flex;align-items:center;gap:clamp(20px,3.4vw,64px)}.act:nth-child(even){flex-direction:row-reverse;text-align:right}.act h3{font-size:clamp(34px,6.4vw,128px);flex:1}.act video,.act .st{flex:none;width:40vw}.act .pt{width:23vw!important}.act .two{display:flex;gap:12px;width:auto;flex:none;align-items:center}.act .two .ls{width:30vw}.act .two .pt{width:15vw!important}
+@media(max-width:760px){.act,.act:nth-child(even){flex-direction:column;align-items:flex-start;text-align:left}.act:nth-child(even){align-items:flex-end;text-align:right}.act h3{font-size:10.2vw}.act video,.act .st{width:86vw}.act .pt{width:58vw!important}.act .two .ls{width:56vw}.act .two .pt{width:29vw!important}}
+.same{overflow:clip;padding:0 0 14vh}.same p{padding:0 var(--m) 5vh}.belt{display:flex;gap:10px;width:max-content;animation:b 38s linear infinite}.belt img{height:clamp(170px,24vw,420px);width:auto}@keyframes b{to{transform:translateX(-50%)}}</style>
+<section class="row"><div><h3 class="mth">May</h3></div><i class="k" data-turn="9"></i><p>Met my people. Budapest, fashion, social life: it all started.</p></section>
+<section class="acts">
+<div class="act"><h3>Attending events</h3><video class="mono pt" src="media/event.mp4" poster="media/event.jpg" muted loop playsinline preload="none" aria-label="Guests talking at an evening event"></video></div><i class="k off" data-turn="9" data-o="0" style="height:1px"></i>
+<div class="act"><h3>Organizing fashion shows</h3><video class="mono" src="media/runway.mp4" poster="media/runway.jpg" muted loop playsinline preload="none" aria-label="Models walking around a tree at a night fashion show"></video></div>
+<div class="act"><h3>Creating promos</h3><video class="mono" src="media/presentation.mp4" poster="media/presentation.jpg" muted loop playsinline preload="none" aria-label="Two women presenting a jewellery moodboard on a screen"></video></div>
+<div class="act"><h3>Parties</h3><div class="two"><video class="mono ls" src="media/dinner.mp4" poster="media/dinner.jpg" muted loop playsinline preload="none" aria-label="Dinner and a glass of wine"></video><video class="mono pt" src="media/feather.mp4" poster="media/feather.jpg" muted loop playsinline preload="none" aria-label="Posing in a white feather dress"></video></div></div>
+<div class="act"><div style="flex:1"><h3>Shooting art house films</h3><a class="film" data-link="film2">Watch “Batterfly”</a></div><a class="st" data-link="film2" aria-label="Watch Batterfly on YouTube"><img src="media/scene-session.webp" alt="Film still: two people on chairs facing each other over an ink blot"></a></div>
+</section>
+<section class="same"><p class="lim">You see the same faces at each new event.</p><div class="belt" id="belt" aria-hidden="true"></div><i class="k off" data-turn="9" data-o="0" style="height:1px"></i></section>
+<canvas class="fade" data-from="#f2f2ed" data-to="#000000" aria-hidden="true"></canvas>
+
+<style>.y26{min-height:110vh;display:flex;flex-direction:column;justify-content:center;gap:5vh}.y26 .year{display:flex;align-items:baseline}.y26 .slot{position:relative;width:.62em;height:.7em;margin-left:.1em}.y26 .slot .k{position:absolute;left:50%;translate:-50% 0;height:78vh;width:33vh;bottom:calc(.35em - 30vh)}
+.dive{height:260vh;padding:0}.dive .st{position:sticky;top:0;height:100vh;overflow:clip;display:grid;place-items:center}.fld{position:absolute;inset:0;display:grid;grid-template-columns:1.15fr 1fr 1.05fr;gap:3vw;padding:0 var(--m);overflow:clip;-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#0000,#000 14%,#000 86%,#0000)}.fld pre{margin:0;overflow:visible;font:400 clamp(13px,1.12vw,22px)/1.65 PlexMono,Menlo,monospace;color:#858581;will-change:transform}.fld b{font-weight:400;color:#d8d8d2}.fld i{font-style:normal;color:#5a5a57}
+@media(max-width:760px){.fld{grid-template-columns:1fr}.fld pre+pre{display:none}}
+.dive .tx{margin-top:-100vh;z-index:3;overflow:visible}.dive .a{position:absolute;left:var(--m);bottom:14vh}.dive .b{position:absolute;right:var(--m);bottom:14vh;text-align:right}.dive .st p{background:#000;box-shadow:0 0 34px 26px #000;padding:.2em .3em;font-size:clamp(28px,3vw,58px);line-height:1.1;max-width:9em}.dive .k{position:absolute;left:50%;height:90vh;width:38vh;translate:-50% 0}
+.end{min-height:100vh;overflow:clip;display:grid;place-items:center;text-align:center}.end .nx{position:relative;z-index:3;padding-bottom:14vh}.end .big{font-size:9.4vw}.end .film{font-size:1.35em}.end .foot{z-index:3}.end .foot span{visibility:hidden}.end .foot{text-align:left}
+@media(max-width:760px){.dive .a{bottom:30vh}.dive .b{bottom:9vh}.y26 .slot .k{height:60vh;bottom:calc(.35em - 22vh)}.end .big{font-size:15vw}}</style>
+<section class="blk y26"><h2 class="year" aria-label="XXVI"><span aria-hidden="true">XXV</span><i class="slot"><i class="k" data-turn="10"></i></i></h2><p class="lim">New direction</p></section>
+<section class="blk dive"><i class="k" data-turn="11" style="top:12vh"></i><i class="k off" data-turn="12" style="top:150vh"></i><div class="st"><div class="fld" id="fld" aria-hidden="true"></div></div><div class="st tx"><p class="a">Info field full of AI, startups, crypto.</p><p class="b">I need to do something.</p></div></section>
+<section class="blk end"><i class="k off" data-turn="13" style="position:absolute;left:50%;translate:-50% 0;height:90vh;width:38vh;bottom:-45vh"></i><div class="nx"><p class="big">I need to dive there</p></div></section>
+<style>.wrk{padding-block:12vh}.wrk .mth{margin-bottom:.25em}.wrk .nm{display:inline-block;font:900 clamp(30px,4.6vw,96px)/1.05 Archivo,"Arial Black",sans-serif;font-stretch:125%;letter-spacing:-.02em;text-decoration-thickness:.05em;text-underline-offset:.14em;white-space:nowrap}.wrk>div,.wrk ul{position:relative;z-index:3}.wrk ul{list-style:none;margin:0;padding:0;font-size:clamp(21px,2.25vw,46px)}.wrk li{padding:.42em 0;line-height:1.02;border-bottom:1px solid #4a4a48}.wrk>.k{height:min(86vh,54vw)}.lst .nx{padding-bottom:30vh}.lnk{max-width:none;margin-top:1.3em;display:flex;flex-wrap:wrap;justify-content:center;gap:.2em 1.6em;font-weight:600}.lnk a{text-underline-offset:.2em;padding:8px 0}.lnk span{padding:8px 0}.lst .big{font-size:7.4vw;margin-top:.45em;max-width:none}
+@media(max-width:760px){.wrk{gap:20px}.wrk .nm{font-size:11vw}.wrk ul{font-size:6.1vw}.wrk>.k{height:44vh}.lst .year{font-size:21vw}.lst .big{font-size:9.6vw}}</style>
+<section class="blk row wrk"><div><h3 class="mth">June</h3><a class="nm" data-link="aiuta">AIUTA</a></div><i class="k" data-turn="14"></i><ul class="big"><li>Own analytics SDK</li><li>App pivot</li><li>event_schema</li><li>BigQuery</li><li>Firebase</li><li>UX/UI</li><li>Feature launch</li><li>Multi-model pipeline</li><li>A/B tests</li></ul></section>
+<section class="blk row wrk"><div><h3 class="mth">Aug</h3><a class="nm" data-link="ext">ExtaEasy</a></div><i class="k" data-turn="15"></i><ul class="big"><li>End-to-end development</li><li>Product logic</li><li>Behavioral design</li><li>Engagement and retention mechanics</li><li>Unit economics</li></ul></section>
+<section class="blk end lst"><i class="k off" data-turn="16" data-sink style="position:absolute;left:50%;translate:-50% 0;height:90vh;width:38vh;bottom:-45vh"></i><div class="nx"><h2 class="year">XXVII</h2><p class="big">Smth bigger</p><p class="lnk"><a href="https://www.instagram.com/noitamil/" target="_blank" rel="noopener">Instagram @noitamil</a><a href="https://www.instagram.com/by_herline/" target="_blank" rel="noopener">Instagram @by_herline</a><span>Budapest, Hungary</span></p></div><div class="foot"><span>IV — MY PATH</span><a data-link="arches" href="#">← BACK TO ARCHES</a></div></section>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+// Put the addresses here. An empty film link shows as "link coming soon".
+const LINKS={ext:'../extaeasy/',film17:'https://youtu.be/yLhNFQT4tQI',film2:'https://youtu.be/bFRHWoIAkJY',arches:'../#arches',aiuta:'../aiuta/'};
+{const $=(q,r=document)=>[...r.querySelectorAll(q)];
+$('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;if(!/aiuta|arches/.test(a.dataset.link)&&a.matches('.film,.clip,.st'))a.target='_blank',a.rel='noopener'}else if(a.classList.contains('film'))a.insertAdjacentHTML('beforeend',' <i class="sm" style="font-weight:500">link coming soon</i>')});
+const im=['event','runway','presentation','dinner','feather'];document.getElementById('belt').innerHTML=Array(6).fill(im).flat().map(n=>`<img class="mono" src="media/${n}.jpg" alt="">`).join('');
+const CODE=[`from dataclasses import dataclass, field
+import asyncio
+
+@dataclass
+class Me:
+    age: int = 17
+    city: str = "budapest"
+    friends: list = field(default_factory=list)
+    hunger: float = float("inf")
+
+    def next_step(self, feed):
+        # the old answer stopped working
+        if "ai" in feed or "crypto" in feed:
+            return self.dive(feed)
+        return self.wait()
+
+    def dive(self, feed):
+        for signal in feed:
+            self.learn(signal)
+            self.build(signal)
+        return self
+
+async def listen(topics):
+    while True:
+        for topic in topics:
+            yield await topic.latest()
+        await asyncio.sleep(0)
+
+async def main():
+    me = Me(age=19)
+    topics = [ai, startups, crypto]
+    async for post in listen(topics):
+        me = me.next_step(post)
+        if me.ready:
+            break
+
+asyncio.run(main())
+`,`-- where does the attention go
+WITH feed AS (
+  SELECT topic, COUNT(*) AS noise
+  FROM timeline
+  WHERE seen_at >= '2026-01-01'
+  GROUP BY topic
+),
+ranked AS (
+  SELECT topic, RANK() OVER (
+    ORDER BY noise DESC
+  ) AS place
+  FROM feed
+)
+SELECT topic, place
+FROM ranked
+WHERE place <= 3
+ORDER BY place;
+
+-- topic     | place
+-- ----------+------
+-- ai        |     1
+-- startups  |     2
+-- crypto    |     3
+
+UPDATE me
+SET direction = 'new'
+WHERE direction = 'unknown';
+
+SELECT name, hunger
+FROM me
+WHERE hunger IS NOT NULL
+LIMIT 1;
+
+COMMIT;
+`,`$ git checkout -b new-direction
+Switched to a new branch 'new-direction'
+
+$ python dive.py --depth max
+loading feed ........ ok
+parsing signal ...... ok
+fear ................ ignored
+
+app = FastAPI()
+
+@app.get("/me")
+async def who_am_i():
+    return {"status": "loading"}
+
+@app.post("/dive")
+async def dive(topic: str):
+    task = queue.push(topic)
+    return {"depth": task.depth}
+
+def test_no_one():
+    me = Me(age=17)
+    assert me.friends == []
+
+def test_someone():
+    me = Me(age=19)
+    assert me.next_step(feed) is not None
+
+$ pytest -q
+.. [100%]
+2 passed
+
+$ git commit -m "i need to dive there"
+$ git push origin new-direction
+`];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;'),fl=document.getElementById('fld');
+const paint=l=>/^\s*(#|--)|^\.\./.test(l)?`<i>${esc(l)}</i>`:/^\$|dive|hunger|next_step/.test(l)?`<b>${esc(l)}</b>`:esc(l);
+fl.innerHTML=CODE.map(c=>{const h=c.split('\n').map(paint).join('\n');return `<pre>${h+h+h}</pre>`}).join('');
+{const ps=$('pre',fl),v=[46,-34,58];let on=0,last=0,sy=scrollY,y=[0,0,0];const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const run=t=>{if(!on)return;const dt=Math.min(.05,(t-last)/1000||0),ds=scrollY-sy;last=t;sy=scrollY;ps.forEach((p,i)=>{const h=p.offsetHeight/3;if(!h)return;y[i]=((y[i]+v[i]*dt+ds*.18*Math.sign(v[i]))%h+h)%h;p.style.transform=`translate3d(0,${-y[i]}px,0)`});requestAnimationFrame(run)};
+if(!quiet)new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){last=0;sy=scrollY;requestAnimationFrame(run)}}).observe(fl)}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{rootMargin:'15% 0px'});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('video').forEach(v=>io.observe(v));
+// smooth black-to-white gradation with film grain, so it never shows bands
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const fade=c=>{const W=c.width=c.clientWidth,H=c.height=c.clientHeight,g=c.getContext('2d'),I=g.createImageData(W,H),D=I.data,a=rgb(c.dataset.from),b=rgb(c.dataset.to);
+for(let y=0,k=0;y<H;y++){const t=y/(H-1),m=t*t*t*(t*(t*6-15)+10),n=4+44*m*(1-m)*4*.5;for(let x=0;x<W;x++,k+=4){const e=m>.001&&m<.999?(Math.random()+Math.random()-1)*n:0;D[k]=a[0]+(b[0]-a[0])*m+e;D[k+1]=a[1]+(b[1]-a[1])*m+e;D[k+2]=a[2]+(b[2]-a[2])*m+e;D[k+3]=255}}g.putImageData(I,0,0)};
+new IntersectionObserver(([e])=>document.querySelector('nav').classList.toggle('off',e.boundingClientRect.top>0),{threshold:[0,.9,1]}).observe(document.querySelector('.hero'));
+const F=$('.fade');let lw=0;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;F.forEach(fade)}});ro.observe(document.body);
+}
+</script>
+<script type="module">
+const root=document.documentElement;
+try{
+const T=await import('three'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+const cv=document.getElementById('gl'),R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+// studio light for hard black-and-white chrome
+const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,0,512);
+[[0,'#8a8f98'],[.3,'#d9dde2'],[.47,'#fff'],[.5,'#050506'],[.62,'#16171a'],[.8,'#565a62'],[1,'#a9aeb6']].forEach(a=>l.addColorStop(...a));g.fillStyle=l;g.fillRect(0,0,1024,512);g.globalAlpha=.8;
+for(const[x,w,f]of[[30,45,'#fff'],[130,75,'#000'],[260,35,'#fff'],[350,85,'#050505'],[465,30,'#fff'],[540,95,'#000'],[665,55,'#fff'],[780,70,'#0a0a0a'],[890,25,'#fff'],[940,60,'#000']]){g.fillStyle=f;g.fillRect(x,0,w,512)}
+const tx=new T.CanvasTexture(c);tx.mapping=T.EquirectangularReflectionMapping;tx.colorSpace=T.SRGBColorSpace;const S=new T.Scene();S.environment=new T.PMREMGenerator(R).fromEquirectangular(tx).texture;S.environmentIntensity=1.6;S.environmentRotation.set(0,1.1,0);
+const mat=new T.MeshStandardMaterial({color:0xf2f4f7,metalness:1,roughness:.13,transparent:true});
+mat.onBeforeCompile=x=>{x.vertexShader='varying vec3 vO;\n'+x.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;');x.fragmentShader='varying vec3 vO;\n'+x.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nvec3 q=vO*6.;normal=normalize(normal+.13*vec3(sin(q.y*1.3+sin(q.x*2.1)*1.2+q.z),sin(q.x*1.7+cos(q.y*1.9)*1.5),0.));')};
+const sw=(await new GLTFLoader().loadAsync('media/dagger-chrome.glb')).scene;sw.traverse(o=>{if(o.isMesh)o.material=mat});
+const spin=new T.Group(),tilt=new T.Group();spin.add(sw);tilt.add(spin);S.add(tilt);
+const cam=new T.PerspectiveCamera(20,1,10,40000);let W,H,pr=0;
+const ratio=p=>{const v=p>1?1/p:Math.min(devicePixelRatio||1,2);if(v===pr)return;pr=v;R.setPixelRatio(v);R.setSize(W,H,false);cv.style.imageRendering=p>1?'pixelated':'auto'};
+const size=()=>{W=innerWidth;H=innerHeight;cam.aspect=W/H;cam.position.z=H/2/Math.tan(Math.PI/18);cam.updateProjectionMatrix();const p=pr;pr=0;R.setPixelRatio(p||1);R.setSize(W,H,false)};size();addEventListener('resize',size);
+const K=[...document.querySelectorAll('.k')].map(e=>({e,rot:+(e.dataset.rot||0),turn:+(e.dataset.turn||0),o:+(e.dataset.o??1),px:+(e.dataset.px||1),land:'land'in e.dataset,sink:'sink'in e.dataset,lt:e.closest('.blk')?1:0}));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let mx=0,cur=null;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+const ink=document.getElementById('ink'),mix=(a,b,t)=>a+(b-a)*t;
+const pose=()=>{const P=K.map(k=>{const r=k.e.getBoundingClientRect(),w=k.e.offsetHeight;return{...k,x:r.left+r.width/2-W/2,y:H/2-(r.top+r.height/2),h:w}});
+let i=P.findIndex(p=>p.y<=0);if(i<0)i=P.length;const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i)];let t=a===b||a.y===b.y?0:a.y/(a.y-b.y);t=Math.max(0,Math.min(1,t));
+if(i===0)return{...a,land:0,ink:0,sink:0};
+const s=t*t*t*(t*(t*6-15)+10),mob=W<=760;let o=mix(a.o,b.o,s);if(mob)o*=Math.min(1,Math.abs(2*s-1)*1.6);
+if(b.land)o*=1-Math.max(0,Math.min(1,(t-.9)/.09));if(a.land)o=0;
+const h=a.o===0?b.h:b.o===0?a.h:mix(a.h,b.h,s);
+return{x:a.o===0?b.x:b.o===0?a.x:mix(a.x,b.x,s),y:mix(a.y,b.y,s),h,rot:mix(a.rot,b.rot,s),turn:mix(a.turn,b.turn,b.land?s:t),o,px:s>.5?b.px:a.px,land:b.land?s:0,lt:mix(a.lt,b.lt,s),ink:b.land?Math.max(0,Math.min(1,(t-.86)/.12)):i>K.findIndex(k=>k.land)?1:0,sink:b.sink?s:0}};
+const draw=()=>{const p=pose();if(!cur||still)cur={turn:p.turn,mx:0};cur.turn+=(p.turn-cur.turn)*.14;cur.mx+=((p.land>.5?0:mx)-cur.mx)*.06;
+ratio(p.px);const k=p.h/1.954;tilt.position.set(p.x,p.y-p.sink*H*.5,0);mat.color.setScalar(.2+.72*p.lt);ink.style.opacity=p.ink;tilt.rotation.z=p.rot*Math.PI/180;spin.rotation.y=(p.land>.6?p.turn:cur.turn)*Math.PI*2+cur.mx*.9*(1-p.land)+.42*(1-p.land);sw.scale.setScalar(k);mat.opacity=p.o;tilt.visible=p.o>.01&&Math.abs(p.y)<H/2+p.h;
+R.render(S,cam);};
+const loop=()=>{draw();requestAnimationFrame(loop)};loop();window.swordReady=1;
+}catch(e){console.warn('3D sword unavailable, using the still image',e);root.classList.add('nogl');document.getElementById('gl').remove()}
+</script></body></html>

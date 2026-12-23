@@ -8,14 +8,22 @@
 // shw  – width of the grass shadow (fraction of tile width)
 const PROJECTS = [
   { n: 'I',   name: 'by_herline', src: 'img/ghost-1-by_herline.png', cx: 0.164, shw: 0.085 },
-  { n: 'II',  name: 'extaeasy',   src: 'img/ghost-2-extaeasy.png',   cx: 0.391, shw: 0.125 },
-  { n: 'III', name: 'aiuta',      src: 'img/ghost-3-aiuta.png',      cx: 0.611, shw: 0.085 },
-  { n: 'IV',  name: 'path',       src: 'img/ghost-4-path.png',       cx: 0.838, shw: 0.110 },
+  { n: 'II',  name: 'aiuta',      src: 'img/ghost-2-aiuta.png',      cx: 0.391, shw: 0.085 },
+  { n: 'III', name: 'extaeasy',   src: 'img/ghost-3-extaeasy.png',   cx: 0.611, shw: 0.125 },
+  { n: 'IV',  name: 'my path',       src: 'img/ghost-4-path.png',       cx: 0.838, shw: 0.110 },
 ];
 const BG = 'img/bg-ruins.jpg';
 const FOOT_Y = 0.858;    // where figures touch the grass (fraction of tile height)
 const HEAD_Y = 0.625;    // top of the figures
 const CHEST_Y = 0.74;
+// Every figure opens its own page. bg = the page's first colour, so the cloth hands over without a flash.
+// Set PAGES to null to go back to the old sections inside index.html.
+const PAGES = [
+  { url: 'by_herline/', bg: '#ffffff' },
+  { url: 'aiuta/',      bg: '#3906f2' },
+  { url: 'extaeasy/',   bg: '#eceae6' },
+  { url: 'path/',       bg: '#000000' },
+];
 const TILES = 4;         // the world repeats every tile; the track is shifted by one tile so a left neighbour always exists
 // tile = picture columns 100…1900 (pillar → pillar) of the 2000px frame
 const tx = c => ((c * 2000 - 100) / 1800) * 100;   // frame fraction → % of tile width
@@ -491,10 +499,10 @@ function enter(i, ghostImg) {
   const g = ghostImg.closest('.g'); g.style.transition = 'none'; g.style.visibility = 'hidden';
 
   const bhFlow = i === 0 && gl && window.BH_LOGO;          // I - by_herline: cloth with the logo, then the black page
-  const exFlow = i === 1 && gl && window.EX_LOGO;
-  const aiFlow = i === 2 && gl && window.AI_LOGO;
+  const exFlow = i === 2 && gl && window.EX_LOGO;
+  const aiFlow = i === 1 && gl && window.AI_LOGO;
   const ptFlow = i === 3 && gl && window.PT_LOGO;                              // II - extaeasy: milk page torn out from under the cloth
-  const tl = gsap.timeline({ onComplete: () => (bhFlow ? showBH(clone, g) : exFlow ? showEX(clone, g) : aiFlow ? showAI(clone, g) : ptFlow ? showPT(clone, g) : showPage(i, clone, g)) });
+  const tl = gsap.timeline({ onComplete: () => (PAGES ? openPage(i) : bhFlow ? showBH(clone, g) : exFlow ? showEX(clone, g) : aiFlow ? showAI(clone, g) : ptFlow ? showPT(clone, g) : showPage(i, clone, g)) });
   gsap.set(stage, { transformOrigin: `${gx}px ${chest}px` });
   // the world leans in, the figure surges forward, the other things step aside
   tl.to(stage, { scale: 1.22, duration: 1.2, ease: 'power2.in' }, 0)
@@ -514,11 +522,11 @@ function enter(i, ghostImg) {
     tl.to(u, { p: 1, duration: 0.75, ease: 'power1.in', onUpdate: draw }, 0)                  // 0.00-0.75 cloth flies in and fills the screen
       .to(u, { logoA: 1, duration: 0.45, ease: 'power1.inOut', onUpdate: draw }, 0.25)       // the print on its back unrolls with it
       .to(u, { flat: 1, duration: 0.45, ease: 'sine.inOut', onUpdate: draw }, 0.5)           // folds relax, logo settles dead centre
-      .to(u, { inv: 1, duration: 0.25, ease: 'sine.inOut', onUpdate: draw }, 1.15)           // 1.15-1.40 white -> black, ink -> white
+      .to(u, { inv: PAGES ? 0 : 1, duration: 0.25, ease: 'sine.inOut', onUpdate: draw }, 1.15)           // 1.15-1.40 white -> black, ink -> white
       .to({}, { duration: 0.05 }, 1.4);                                                       // timeline ends at 1.45
   } else if (exFlow) {                                        // II - extaeasy: same cloth, the lettering is printed on its back
     gl.setOrigin(gx, top + gh * 0.2, gh * 0.55, gh * 0.9); gl.setLogo('ex');
-    Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0, logo: true });
+    Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0, logo: !PAGES });     // new pages have their own covers: the cloth stays blank
     glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
     exEl.style.overflow = 'hidden';                             // scroll stays locked during the whole transition
     const u = { p: 0, flat: 0, logoA: 0 }, t0 = performance.now();
@@ -530,7 +538,7 @@ function enter(i, ghostImg) {
       .to({}, { duration: 0.05 }, 1.4);
   } else if (aiFlow) {                                        // III - aiuta: same cloth, the lettering is printed on its back
     gl.setOrigin(gx, top + gh * 0.2, gh * 0.55, gh * 0.9); gl.setLogo('ai');
-    Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0, logo: true });
+    Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0, logo: !PAGES });     // new pages have their own covers: the cloth stays blank
     glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
     aiEl.style.overflow = 'hidden';                             // scroll stays locked during the whole transition
     const u = { p: 0, flat: 0, logoA: 0 }, t0 = performance.now();
@@ -542,7 +550,7 @@ function enter(i, ghostImg) {
       .to({}, { duration: 0.05 }, 1.4);
   } else if (ptFlow) {                                        // IV - path: same cloth, the lettering is printed on its back
     gl.setOrigin(gx, top + gh * 0.2, gh * 0.55, gh * 0.9); gl.setLogo('pt');
-    Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0, logo: true });
+    Object.assign(gl.fx, { white: 0, inv: 0, logoA: 0, logo: !PAGES });     // new pages have their own covers: the cloth stays blank
     glCanvas.style.display = 'block'; glCanvas.style.opacity = 1;
     ptEl.style.overflow = 'hidden';                             // scroll stays locked during the whole transition
     const u = { p: 0, flat: 0, logoA: 0 }, t0 = performance.now();
@@ -568,6 +576,21 @@ function enter(i, ghostImg) {
       duration: 0.9, ease: 'power2.in' }, 0.05);
   }
 }
+
+/* the cloth has covered the screen: melt into the page's colour, then open the page */
+function openPage(i) {
+  const p = PAGES[i];
+  const go = () => {
+    try { sessionStorage.setItem('fromArches', '1'); } catch (e) {}
+    history.replaceState(null, '', '#arches');                // browser Back lands on the arches, without the intro
+    location.href = p.url;
+  };
+  if (i === 0 && gl) return go();                             // white sheet with the logo = the first screen of by_herline
+  gsap.set(veil, { clipPath: 'none', background: p.bg });
+  gsap.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.inOut', onComplete: go });
+}
+// a page restored from the browser cache is frozen in the middle of the transition: start it afresh
+addEventListener('pageshow', e => { if (e.persisted && PAGES) location.reload(); });
 
 function showBH(clone, g) {
   bhEl.hidden = false; bhEl.scrollTop = 0;
@@ -787,7 +810,7 @@ async function boot() {
 
 /* Intro → hero hand-over: the hero waits underneath, the intro cross-fades into it. */
 function playIntro() {
-  if (!window.PathIntro || location.hash === '#skip') return;
+  if (!window.PathIntro || location.hash === '#skip' || location.hash === '#arches') return;
   const host = $('#intro');
   state.busy = true;                       // hero ignores the pointer while the intro plays
   gsap.set(marquee, { opacity: 0 });

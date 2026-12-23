@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExtaEasy, Milana Kanunnikova</title>
+<meta name="description" content="The ExtaEasy page of Milana Kanunnikova's personal site: her own startup, an app for couples. A figure eight of live threads, taken from the ExtaEasy logo, changes shape through the page. It shows how the app works, a question to try, what she built, and links to the web app and the Telegram app.">
+<link rel="icon" href="media/icon.svg">
+<style>
+@font-face{font-family:Archivo;src:url(font/archivo.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Cormorant;src:url(font/cormorant-garamond-latin-wght-normal.woff2);font-weight:300 700;font-display:swap}
+:root{color-scheme:light;--g:#2f2d2b;--p:#eceae6;--m:clamp(18px,2.1vw,56px)}
+*{box-sizing:border-box;min-width:0}html{background:#000}
+body{margin:0;background:var(--p);color:var(--g);font:500 clamp(21px,1.85vw,38px)/1.3 Cormorant,Georgia,serif}main{overflow-x:clip}
+h1,h2,h3{font:900 1em/.95 Archivo,"Arial Black",sans-serif;font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;margin:0;text-wrap:balance}h2{font-size:clamp(34px,5.6vw,116px)}
+p{margin:0;max-width:25em;text-wrap:pretty}a{color:inherit;text-underline-offset:.2em}:focus-visible{outline:2px solid;outline-offset:5px}
+section{position:relative;padding:0 var(--m)}.blk{background:#000;color:#f2f2ed}
+.t{position:relative;z-index:3}.u{position:relative;z-index:1}
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.55em 1.35em .6em;border:1.5px solid var(--g);border-radius:99px;background:none;color:var(--g);font:inherit;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}.go.f,.go:hover{background:var(--g);color:#fff}.go.f:hover{background:#000}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;padding:calc(var(--m)*.95) var(--m);transition:color .3s,translate .35s;font-size:clamp(17px,1.3vw,26px);line-height:1;pointer-events:none}nav.w{color:#fff}nav.off:not(:focus-within){translate:0 -110%}nav b{font-weight:600;letter-spacing:.2em;font-size:1.15em}nav a{pointer-events:auto;font-weight:700;letter-spacing:.05em;text-decoration:none;padding:14px 0;margin:-14px 0}
+
+.cov{height:100svh;min-height:600px;display:flex;flex-direction:column;padding-bottom:calc(var(--m)*1.3)}.cov .k{flex:1;margin:clamp(70px,11vh,120px) 4vw 3vh}.cov h1{font-size:18.6vw;font-stretch:104%;line-height:.86;text-transform:none;letter-spacing:-.045em;text-align:center;white-space:nowrap;margin-bottom:clamp(20px,3.6vh,44px)}.cov .b{display:flex;justify-content:space-between;align-items:center;gap:20px 40px}.cov .b p{font-size:clamp(22px,2.1vw,42px);line-height:1.15;max-width:21em}.bt{display:flex;gap:12px;flex-wrap:wrap}
+
+.how{height:400vh;padding:0}.how .st{position:sticky;z-index:3;top:0;height:100vh;height:100svh;overflow:clip}.how .s{position:absolute;inset:0;padding:0 var(--m);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}.how .s.on{opacity:1;visibility:visible;transition:opacity .5s .15s,visibility 0s}.how .s p{font-size:clamp(23px,2.2vw,44px);line-height:1.2;margin-top:.9em;max-width:17em}.ph{justify-self:center;display:block;height:min(76vh,1000px);width:auto;border-radius:clamp(22px,3.4vh,44px);box-shadow:0 0 0 1px #2f2d2b2e,0 30px 60px -22px #2f2d2b66}.how .k{position:absolute;right:2vw;width:46vw;top:7vh;bottom:7vh}
+
+.ask{min-height:100vh;padding-block:11vh 6vh;display:flex;flex-direction:column}.ask .hd{display:grid;grid-template-columns:1.7fr 1fr;gap:4vw;align-items:end}.ask h2{font-size:clamp(30px,4.3vw,90px)}.ask .hd p{font-size:clamp(21px,1.9vw,38px);line-height:1.2}.duo{position:relative;flex:1;min-height:min(56vh,46vw);margin:5vh 3vw 3vh;display:grid;grid-template-columns:1fr 1fr}.duo .k{position:absolute;inset:0}.side{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:0 17%}.side:nth-child(3){padding-left:21%;padding-right:13%}.side:nth-child(2){padding-right:21%;padding-left:13%}.side small{font-size:clamp(17px,1.3vw,26px);font-weight:600}.side q,.side output{quotes:none;font-size:clamp(23px,2vw,40px);line-height:1.15;font-weight:600;overflow-wrap:anywhere}
+.side form{display:contents}.side input{width:100%;font:inherit;font-weight:600;font-size:clamp(22px,1.9vw,38px);text-align:center;color:inherit;background:none;border:0;border-bottom:1.5px solid;padding:.3em 0;border-radius:0}.side input::placeholder{color:#6d6762;opacity:1}.side input:focus{outline:0;border-bottom-width:3px}.hid{opacity:0;transition:opacity .9s .5s}.done .hid{opacity:1}.done form,.duo:not(.done) output{display:none}.note{font-size:clamp(17px,1.3vw,26px)!important;margin:0 auto!important;text-align:center}
+
+.made{padding-block:14vh 12vh}.made .k{height:11vh;margin:3vh 0 5vh}.gr{display:grid;grid-template-columns:1fr 1.25fr;gap:4vw;padding:0 0 8vh}.gr h3{font-size:clamp(24px,3vw,62px)}.gr ul{list-style:none;margin:0;padding:0}.gr li{padding:.42em 0;border-bottom:1px solid #2f2d2b40;font-size:clamp(21px,2vw,42px);line-height:1.2}.gr li:first-child{padding-top:0}
+
+.end{min-height:100svh;padding-block:14vh 6vh;display:flex;flex-direction:column}.end h2{text-align:center}.two{position:relative;flex:1;min-height:min(60vh,48vw);margin:5vh 3vw 4vh;display:grid;grid-template-columns:1fr 1fr}.two .k{position:absolute;inset:0}.two a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;text-decoration:none;text-align:center;border-radius:50%}.two a:nth-of-type(1){padding-right:5%}.two a:nth-of-type(2){padding-left:5%}.two b{font:900 clamp(25px,3.3vw,68px)/.95 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase}.two span{text-decoration:underline;text-decoration-thickness:1px}.end .note{color:#b9b5b0}
+
+@media(max-width:760px){.cov .k{margin:80px 0 4vh;flex:0 1 46vw;min-height:44vw;margin-block:auto}.cov .b{flex-direction:column;align-items:flex-start}.bt{width:100%}.bt .go{flex:1;padding-inline:.7em}
+.how .s{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:3vh;padding-top:11vh}.how .s h2{font-size:9.4vw}.how .s p{margin-top:.5em}.ph{height:min(56svh,520px);align-self:start}.how .k{right:0;left:0;width:auto;top:auto;bottom:2vh;height:66svh}
+.ask{padding-top:12vh}.ask .hd{grid-template-columns:1fr;gap:16px}.duo,.two{grid-template-columns:1fr;grid-template-rows:1fr 1fr;min-height:600px;margin-inline:0;width:min(100%,360px);align-self:center}.duo .side:nth-child(n){padding:0 16%}.side:nth-child(2){padding-bottom:5%!important}.side:nth-child(3){padding-top:5%!important}.two a:nth-of-type(n){padding:0}.gr{grid-template-columns:1fr;gap:18px}.end h2{font-size:10vw}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><!-- arriving from the arches: continue the cloth transition -->
+<style>.arrive::after{content:"";position:fixed;inset:0;z-index:99;background:#eceae6;pointer-events:none;animation:arrive .7s .05s ease-out both}@keyframes arrive{to{opacity:0}}@media(prefers-reduced-motion:reduce){.arrive::after{display:none}}</style>
+<script>try{if(sessionStorage.getItem('fromArches')){sessionStorage.removeItem('fromArches');document.documentElement.classList.add('arrive')}}catch(e){}</script>
+</head><body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<nav><b>EXTAEASY</b><a data-link="arches" href="#">← BACK TO ARCHES</a></nav>
+<main>
+<section class="cov"><div class="k" data-f="inf"></div><h1 class="t">ExtaEasy</h1><div class="b t"><p>My own startup: an app that helps couples say what they like, without the awkward talk.</p><div class="bt"><a class="go f" data-link="web">Open the web app</a><a class="go" data-link="tg">Open in Telegram</a></div></div></section>
+
+<style>.mfnk{height:100vh;height:100svh;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.mfnk h2{font-size:6.1vw;letter-spacing:-.015em;white-space:nowrap}.mfnk .k{position:absolute;left:10vw;right:10vw;top:62%;height:12vh}@media(max-width:760px){.mfnk h2{font-size:11.2vw}.mfnk h2 span{display:block}.mfnk .k{left:18px;right:18px;top:64%}}</style>
+<section class="mfnk"><h2 class="t"><span>Make fuck</span> <span>not kill</span></h2><i class="k" data-f="line"></i></section>
+
+<section class="how" id="how"><div class="st"><i class="k" data-f="orb" data-s="0"></i><i class="k" data-f="pair" data-s="1"></i><i class="k" data-f="wave" data-s="2"></i>
+<div class="s t on"><div><h2>Learn yourself</h2><p>A private portrait of what you like, what you don’t and what is off limits. It takes about three minutes.</p></div><img class="ph" src="media/learn.webp" width="780" height="1688" alt="ExtaEasy, the Learn screen: Your portrait"></div>
+<div class="s t"><div><h2>Bring your partner</h2><p>One question a day for both. Neither sees the other’s answer until both have replied.</p></div><img class="ph" src="media/us.webp" width="780" height="1688" alt="ExtaEasy, the Us screen: today’s question with the partner’s answer hidden"></div>
+<div class="s t"><div><h2>Fit both bodies</h2><p>Positions, angles and pace are picked from both partners’ answers and adjusted after every rating.</p></div><img class="ph" src="media/body.webp" width="780" height="1688" alt="ExtaEasy, the onboarding screen: Fitted to your bodies"></div>
+</div></section>
+
+<section class="ask"><div class="hd t"><h2>Answer privately. Reveal together.</h2><p>Try a question from the app: what would a perfect slow Sunday together look like?</p></div>
+<div class="duo" id="duo"><i class="k" data-f="split" id="dk"></i><div class="side t"><small>You</small><form id="fm"><input id="in" maxlength="70" autocomplete="off" placeholder="Your answer" aria-label="Your answer"><button class="go f">Reveal together</button></form><output id="out"></output></div><div class="side u"><small class="hid">Your partner, sample answer</small><q class="hid" id="ans" aria-hidden="true">Breakfast at noon, phones off, a long walk by the river.</q></div></div>
+<p class="note t">What you type here stays on this page.</p></section>
+
+<section class="made"><h2 class="t">What we built</h2><div class="k" data-f="line"></div>
+<div class="gr t"><h3>From bot to app</h3><ul><li>First a Telegram bot in Russian</li><li>Then a web app and a Telegram Mini App in English</li><li>Now a private portrait and partner invites</li></ul></div>
+<div class="gr t"><h3>Product</h3><ul><li>Concept and product logic</li><li>Private portrait questionnaire</li><li>Question of the day with a joint reveal</li><li>Partner invites through Telegram</li><li>18+ gate and separate consent for sensitive data</li></ul></div>
+<div class="gr t"><h3>Matching</h3><ul><li>Positions described by body and comfort parameters</li><li>Weighted scoring for two people at once</li><li>Comfort limits that rule options out</li><li>Weights that adjust after each rating</li></ul></div>
+<div class="gr t"><h3>Platforms</h3><ul><li>Web app</li><li>Telegram Mini App</li><li>Telegram bot</li></ul></div>
+<div class="gr t" style="padding-bottom:0"><h3>Stack</h3><ul><li>Python, FastAPI, aiogram</li><li>JavaScript</li><li>OpenAI API</li><li>Railway</li></ul></div></section>
+
+<section class="end blk"><h2 class="t">Open ExtaEasy</h2><div class="two"><i class="k" data-f="open"></i><a class="t" data-link="web" data-h="0"><b>Web</b><span>Open the web app</span></a><a class="t" data-link="tg" data-h="1"><b>Telegram</b><span>Open the mini app</span></a></div><p class="note t">For adults, 18+.</p></section>
+</main>
+<script>
+// Page addresses. Put the address of the arches page in "arches".
+const LINKS={arches:'../#arches',web:'https://extaeasybot-production-f883b208.up.railway.app',tg:'https://t.me/extaeasy_app/link'};
+{const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$$('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;if(a.dataset.link!=='arches'){a.target='_blank';a.rel='noopener'}}});
+$('fm').onsubmit=e=>{e.preventDefault();const v=$('in').value.trim();if(!v){$('in').focus();return}$('out').textContent=v;$('duo').classList.add('done');$('dk').dataset.f='open';$('ans').removeAttribute('aria-hidden');draw&&draw()};
+// ---- threads: every shape is a function of (thread, position along the thread)
+const cv=$('cv'),c=cv.getContext('2d'),N=48,Q=150,P2=Math.PI*2;let W,H,D;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const T=[...Array(N)].map((_,i)=>({b:i%2,ph:(i>>1)/(N/2)*Math.PI+rnd()*.12+(i%2)*.07,r:rnd(),q:rnd(),fx:2+(i*7%3),fy:3+(i*5%4),al:.28+rnd()*.62,rate:2.2+rnd()*3.4}));
+const COS=new Float32Array(Q+1),SIN=new Float32Array(Q+1);for(let j=0;j<=Q;j++){COS[j]=Math.cos(j/Q*P2);SIN[j]=Math.sin(j/Q*P2)}
+const lem=(t,j,R,amp,hv)=>{const co=COS[j],s=SIN[j],d=1+s*s;let a=co/d*(1-.05*t.r),b=s*co/d*2.828*amp;const k=1-.09*(a<0?hv[0]:hv[1]);const e=Math.min(1,Math.abs(a)*3)*(1-k);a-=(a-(a<0?-.6:.6))*e;b*=1-e;return R.v?[R.x+b*R.w/2,R.y+a*R.h/2]:[R.x+a*R.w/2,R.y+b*R.h/2]};
+const no=[0,0],hv=[0,0],ho=[0,0];
+const orb=(t,j,x,y,r,time)=>{const a=COS[j]*r,b=SIN[j]*r*Math.cos(t.ph+time),z=t.q*Math.PI+time*.3,cz=Math.cos(z),sz=Math.sin(z);return[x+a*cz-b*sz,y+a*sz+b*cz]};
+const F={
+inf:(t,j,R,m)=>lem(t,j,R,Math.cos(t.ph+m),no),
+open:(t,j,R,m)=>lem(t,j,R,.9+.1*Math.cos(t.ph*2+m*2),hv),
+orb:(t,j,R,m)=>orb(t,j,R.x,R.y,Math.min(R.w,R.h)*(t.b?.56:.5),m),
+pair:(t,j,R,m)=>{const r=Math.min(R.w*.36,R.h*.45);return orb(t,j,R.x+(t.b?1:-1)*(R.w/2-r),R.y,r,m)},
+wave:(t,j,R,m)=>{const u=1-Math.abs(2*j/Q-1),x=(u-.5)*1.15;return[R.x+x*R.w,R.y+Math.sin(u*Math.PI)*Math.sin(u*5.2+(t.b?1.1:0)-m)*Math.cos(t.ph+m*.6)*R.h*.42]},
+line:(t,j,R,m)=>{const u=1-Math.abs(2*j/Q-1);return[R.x+(u-.5)*R.w,R.y+Math.sin(u*Math.PI)*Math.sin(u*9+t.b*2+m*1.4)*Math.cos(t.ph+m)*R.h*.5]},
+split:(t,j,R,m)=>{if(!t.b){const q=lem(t,j,R,.9+.1*Math.cos(t.ph*2+m*2),no);const k=R.v?1:0,o=[R.x,R.y][k];/* left loop only */if(q[k]>o){q[k]=2*o-q[k]}return q}
+const a=COS[j*t.fx%Q],b=SIN[(j*t.fy+Math.floor(t.r*Q))%Q],e=.8+.2*t.q,s=1+.04*Math.sin(m*3+t.ph);return R.v?[R.x+a*R.w*.36*e*s,R.y+R.h*.26+b*R.h*.15*e]:[R.x+R.w*.29+a*R.w*.17*e*s,R.y+b*R.h*.27*e]}};
+const K=$$('.k').map((e,i)=>({e,w:new Float32Array(N).fill(i?0:1)}));let step=0,lit=0,mx=-1e4,my=-1e4,mp=0,last=0,time=0;
+const size=()=>{W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;cv.style.height=H+'px'};size();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;mp=1},{passive:true});addEventListener('pointerout',e=>{if(!e.relatedTarget)mp=0});
+$$('[data-h]').forEach(a=>{const s=v=>()=>ho[a.dataset.h]=v;a.onpointerenter=a.onfocus=s(1);a.onpointerleave=a.onblur=s(0)});
+const end=document.querySelector('.end'),how=$('how'),S=$$('.how .s'),nav=document.querySelector('nav');
+let m2=0;
+const paint=dt=>{const hr=how.getBoundingClientRect(),n=Math.max(0,Math.min(2,Math.floor(-hr.top/(hr.height-H)*3)));if(n!==step){S[step].classList.remove('on');S[n].classList.add('on');step=n}
+// which shape is on now: the one nearest the middle of the screen
+let best=null,bd=1e9;for(const k of K){const s=k.e.dataset.s;const r=k.e.getBoundingClientRect();k.R={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height,v:r.height>r.width*1.15};if(s!==undefined&&+s!==step)continue;const d=Math.max(0,Math.abs(k.R.y-H/2)-r.height/2);if(d<bd){bd=d;best=k}}
+const er=end.getBoundingClientRect().top;hv[0]+=(ho[0]-hv[0])*.12;hv[1]+=(ho[1]-hv[1])*.12;m2+=(mp-m2)*.1;
+nav.classList.toggle('w',er<40);
+c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);c.lineJoin='round';
+for(let i=0;i<N;i++){const t=T[i],f=still?1:1-Math.exp(-dt*t.rate),use=[];for(const k of K){k.w[i]+=((k===best?1:0)-k.w[i])*f;if(k.w[i]>.004)use.push(k)}
+c.beginPath();let sw=0;for(const k of use)sw+=k.w[i];
+for(let j=0;j<=Q;j++){let x=0,y=0;for(const k of use){const q=F[k.e.dataset.f](t,j,k.R,time),w=k.w[i]/sw;x+=q[0]*w;y+=q[1]*w}
+if(m2>.02){const dx=x-mx,dy=y-my,d2=dx*dx+dy*dy;if(d2<48400){const g=Math.exp(-d2/9000)*34*m2/(Math.sqrt(d2)+18);x+=dx*g;y+=dy*g}}
+j?c.lineTo(x,y):c.moveTo(x,y)}
+t.p=c;c.lineWidth=W<760?1:1.25;c.globalAlpha=t.al;
+// the ground turns black at the last section, so each half of the screen gets its own thread colour
+const col=(a,b)=>{c.strokeStyle=t.b?b:a;c.stroke()};
+if(er>=H)col('#2f2d2b','#8b847d');else if(er<=0)col('#ffffff','#a59f98');else{const g=c.createLinearGradient(0,0,0,H),e=er/H;const l=t.b?'#8b847d':'#2f2d2b',d=t.b?'#a59f98':'#ffffff';g.addColorStop(0,l);g.addColorStop(e,l);g.addColorStop(e,d);g.addColorStop(1,d);c.strokeStyle=g;c.stroke()}}
+};
+var draw=()=>{if(still)paint(1)};
+const loop=now=>{const dt=Math.min(.05,(now-last)/1000||.016);last=now;time+=dt*.22;paint(dt);requestAnimationFrame(loop)};
+if(still){time=.4;paint(1);addEventListener('scroll',()=>paint(1),{passive:true})}else requestAnimationFrame(loop);
+addEventListener('resize',()=>{size();draw()});window.ready=1;
+let py=scrollY;addEventListener('scroll',()=>{const d=scrollY-py;if(Math.abs(d)<4)return;py=scrollY;nav.classList.toggle('off',d>0&&scrollY>innerHeight*.5)},{passive:true});
+}
+</script></body></html>

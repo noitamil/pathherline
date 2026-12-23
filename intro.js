@@ -7,8 +7,8 @@
 
   const GHOSTS = [
     { n: 'I',   src: 'ghost-1-by_herline.png', cx: 0.164, shw: 0.075 },
-    { n: 'II',  src: 'ghost-2-extaeasy.png',   cx: 0.391, shw: 0.110 },
-    { n: 'III', src: 'ghost-3-aiuta.png',      cx: 0.611, shw: 0.075 },
+    { n: 'II',  src: 'ghost-2-aiuta.png',      cx: 0.391, shw: 0.075 },
+    { n: 'III', src: 'ghost-3-extaeasy.png',   cx: 0.611, shw: 0.110 },
     { n: 'IV',  src: 'ghost-4-path.png',       cx: 0.838, shw: 0.098 },
   ];
   const FOOT_Y = 0.858;
