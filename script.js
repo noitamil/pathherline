@@ -815,11 +815,11 @@ async function boot() {
 
 /* Intro → hero hand-over: the hero waits underneath, the intro cross-fades into it. */
 function playIntro() {
-  if (!window.PathIntro || location.hash === '#skip') return;
+  if (!window.PathIntro || window.ENTRY_HASH === '#skip') return;
   let back = null;
   try { back = sessionStorage.getItem('backToLab'); sessionStorage.removeItem('backToLab'); } catch (e) {}
-  const host = $('#intro'), at = back || (location.hash.match(/^#labyrinth-([1-4])$/) || [])[1];
-  if (!at && location.hash === '#arches') { window.PathIntro.idle(host, { base: 'img/' }); return; }   // no intro, only the small "start again" sign
+  const host = $('#intro'), at = back || (window.ENTRY_HASH.match(/^#labyrinth-([1-4])$/) || [])[1];
+  if (!at && window.ENTRY_HASH === '#arches') { window.PathIntro.idle(host, { base: 'img/' }); return; }   // no intro, only the small "start again" sign
   state.busy = true;                       // hero ignores the pointer while the intro plays
   gsap.set(marquee, { opacity: 0 });
   const intro = window.PathIntro.mount(host, {

@@ -22,7 +22,10 @@ if (!/^#(arches|skip)$/.test(location.hash)) ['sheet', 'cloth', 'scene', 'film0'
   try { keep = keep || !!sessionStorage.getItem('keepPlace'); sessionStorage.removeItem('keepPlace');
     if (!keep) sessionStorage.removeItem('backToLab'); b = sessionStorage.getItem('backToLab'); } catch (e) {}
   if (nav === 'reload' && !keep && location.hash) history.replaceState(null, '', location.pathname + location.search);
-  if (b || /^#labyrinth-/.test(location.hash)) document.head.insertAdjacentHTML('beforeend', '<style id="labOnly">body,#veil{background:#000}#hero{visibility:hidden}</style>'); })();</script>
+  var asked = window.ENTRY_HASH = location.hash;                 // script.js reads this instead of the address
+  function bare() { if (location.hash || /index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search); }
+  bare(); addEventListener('hashchange', bare);
+  if (b || /^#labyrinth-/.test(asked)) document.head.insertAdjacentHTML('beforeend', '<style id="labOnly">body,#veil{background:#000}#hero{visibility:hidden}</style>'); })();</script>
 </head>
 <body>
 
@@ -231,6 +234,6 @@ if (!/^#(arches|skip)$/.test(location.hash)) ['sheet', 'cloth', 'scene', 'film0'
 <script src="logo-pt.js"></script>
 <script src="questions.js"></script>
 <script src="intro.js?v=4"></script>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
