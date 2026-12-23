@@ -1,43 +1,60 @@
-/* PathIntro — isolated styles (everything is scoped under .pi) */
-.pi, .pi *{box-sizing:border-box;margin:0;padding:0}
+/* Labyrinth entrance: sheet -> red curtains -> four figures -> arches. Replaces the old PATH intro. */
+.pi,.pi *{box-sizing:border-box;margin:0;padding:0}
+.pi{position:fixed;inset:0;overflow:hidden;background:#000;color:#F3F2EE;touch-action:none;user-select:none;-webkit-user-select:none;
+  font-family:'Cormorant Garamond',Georgia,serif;cursor:pointer;outline:none}
+.pi canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pi-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 78% at 50% 48%,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 100%)}
+.pi button,.we button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.pi-hello{position:absolute;inset:0;font-family:'Times New Roman',Tinos,Times,serif;font-size:min(7.5vw,17vh);line-height:1;letter-spacing:-.035em;white-space:nowrap;pointer-events:none;color:#F3F2EE;-webkit-font-smoothing:antialiased}
+.pi-hello span{position:absolute;top:50%}.pi-hello span:first-child{left:3vw}.pi-hello span:last-child{right:3.2vw}
+@media (max-aspect-ratio:142/100){.pi-hello{font-size:min(16.5vw,13vh)}.pi-hello span,.pi-hello span:first-child,.pi-hello span:last-child{left:5vw;right:auto;top:calc(17.5vh - 1em)}.pi-hello span:last-child{top:17.5vh}}
+.pi-name{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity 1s ease-in-out,visibility 0s 1s;pointer-events:none}
+.pi-name.on{opacity:1;visibility:visible;transition:opacity 1.6s ease-in-out .1s,visibility 0s}
+.pi-name button{position:absolute;transform:translate(-50%,0);pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.pi-name img{position:absolute;bottom:calc(100% + 30px);left:50%;transform:translateX(-50%);height:auto;filter:brightness(0) invert(1) drop-shadow(0 0 14px rgba(0,0,0,.8))}
+.pi-name button:focus-visible{outline:1px solid #F3F2EE;outline-offset:10px}
+.pi-count{position:absolute;left:36px;bottom:14px;display:flex;gap:4px;font-size:17px;font-weight:500;letter-spacing:.12em;text-shadow:0 0 10px #000}
+.pi-count button{min-width:34px;min-height:44px;letter-spacing:inherit;text-shadow:inherit;opacity:.4;transition:opacity .8s}.pi-count button.on,.pi-count button:hover{opacity:1}
+.pi-again{position:absolute;left:24px;top:18px;width:44px;height:44px;display:grid;place-items:center;padding:0!important;color:#F3F2EE;background:none;border:0;cursor:pointer;opacity:.3;transition:opacity .5s;filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
+.pi-again:hover,.pi-again:focus-visible{opacity:.9}
+.off{opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility 0s .6s!important}
+.pi{cursor:default}
+.pi-count{transition:opacity .8s}.pi.tear .pi-count,.pi.tear .pi-again{opacity:0}
+.we .we-in{padding-top:15vh}
+#ptCount{display:none}
+.we-back{margin-top:0}
+/* a project page opened from inside the labyrinth */
+.in-walk{z-index:20!important}
+/* the end: arches, four figures, questions */
+.we{position:fixed;inset:0;z-index:4;pointer-events:none;font-family:'Cormorant Garamond',Georgia,serif;color:#F3F2EE;opacity:0;overflow:auto}
+.we[hidden]{display:none}
+.we::before{content:'';position:fixed;inset:0;background:linear-gradient(rgba(12,12,8,.62),rgba(12,12,8,.38) 45%,rgba(12,12,8,0) 68%);transition:opacity 1.2s}
+.we.ask::before{opacity:0}
+.we.end .we-fog{background:rgba(236,239,235,.95)}
+.we-in{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:15vh 24px 30vh}
+.we h2{font:400 min(5.6vw,10vh)/1.2 'Times New Roman',Tinos,Times,serif;letter-spacing:-.025em;text-shadow:0 2px 26px rgba(0,0,0,.5)}
+.we-go{pointer-events:auto;margin-top:1vh;min-height:44px;padding:0 8px;font-size:18px!important;font-weight:500!important;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 12px #000}
+.we-go span{border-bottom:1px solid currentColor;padding-bottom:5px}
+.we-fog{position:fixed;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 72% 66% at 50% 34%,rgba(236,239,235,.97) 0%,rgba(229,233,229,.9) 48%,rgba(214,219,213,.5) 80%,rgba(200,206,199,.18) 100%)}
+.we.ask{pointer-events:auto;color:#141413}
+.we.ask h2,.we.ask .we-go{text-shadow:none}
+.we-q{width:min(620px,100%)}
+.we-q p{font-size:17px;letter-spacing:.16em}
+.we-q h3{font:500 clamp(28px,4vw,58px)/1.12 'Cormorant Garamond',Georgia,serif;margin:2.2vh auto 4vh}
+.we-q textarea{display:block;width:100%;border:0;border-bottom:1px solid #141413;background:none;resize:none;outline:0;font:500 22px/1.4 'Cormorant Garamond',Georgia,serif;color:#141413;padding:6px 0 12px;border-radius:0}
+.we-q textarea::placeholder{color:#55544f;opacity:1}
+.we-nav{display:flex;justify-content:center;gap:34px;margin-top:2vh}
+.we-nav button{min-height:44px;padding:0 6px;font-size:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.we-nav button:disabled{opacity:.25}
+.we-a{width:min(620px,100%);text-align:left;margin:2vh 0}
+.we-a dt{font-size:16px;color:#55544f;margin-top:14px}.we-a dd{margin:0;font-size:21px;font-weight:500}
+@media (max-width:700px){.pi-count{left:20px}.we{padding:0}.we h2{font-size:14vw}}
+.pi-sh{filter:brightness(.92)}
+.pi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-.pi{
-  --milk:#F3F2EE;
-  --fw:max(100vw, 177.7778vh);          /* 16:9 frame that always covers the screen (= object-fit: cover) */
-  --fh:calc(var(--fw) * 9 / 16);
-  position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;background:#cfd2cc;
-}
-.pi-frame{position:absolute;left:50%;top:50%;width:var(--fw);height:var(--fh);transform:translate(-50%,-50%)}
-.pi-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-  pointer-events:none;user-select:none;-webkit-user-drag:none}
+.pi canvas{pointer-events:none}.pi-hit{position:absolute;inset:0;background:rgba(0,0,0,.001)}
 
-/* shadows on the grass (coordinates are fractions of the 16:9 frame) */
-.pi-shadow{position:absolute;aspect-ratio:5/1;translate:-50% -50%;pointer-events:none;opacity:0}
-.pi-shadow i{display:block;width:100%;height:100%;border-radius:50%;filter:blur(3px);
-  background:radial-gradient(ellipse at center,rgba(12,22,6,.62) 0%,rgba(12,22,6,.32) 45%,rgba(12,22,6,0) 72%)}
-
-/* fog */
-.pi-fog{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.pi-fog-fb{position:absolute;inset:0;pointer-events:none;opacity:0;
-  background:
-    radial-gradient(60% 50% at 25% 40%,rgba(236,238,236,.95),transparent 70%),
-    radial-gradient(55% 45% at 75% 55%,rgba(230,233,231,.95),transparent 70%),
-    radial-gradient(70% 60% at 50% 80%,rgba(240,241,238,.9),transparent 70%);
-  animation:pi-drift 22s ease-in-out infinite alternate}
-@keyframes pi-drift{from{transform:translate3d(-3%,0,0) scale(1.1)}to{transform:translate3d(3%,-2%,0) scale(1.18)}}
-
-/* PATH title: P A in the 2nd arch, T H in the 3rd; anchored to the frame so it follows the picture */
-.pi-title{position:absolute;inset:0;pointer-events:none}
-.pi-pair{position:absolute;top:50%;display:flex;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;
-  font:300 5.9vw/1.6 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;
-  color:#F3F2EE;opacity:0;will-change:opacity,filter}
-.pi-pair::before{content:"";position:absolute;left:50%;top:50%;width:135%;height:420%;transform:translate(-50%,-50%);z-index:-1;
-  background:radial-gradient(closest-side,rgba(14,16,12,.5),rgba(14,16,12,.28) 50%,rgba(14,16,12,0))}
-.pi-pair br.p{display:none}
-@media (max-aspect-ratio:1/1){.pi-pair{font-size:10.6vw}.pi-pair br.p{display:inline}.pi-pair::before{height:300%}}
-.pi-pair.path{left:50%}          /* PATH written as one word, centred on the middle pillar */
-
-.pi-replay{position:fixed;right:16px;bottom:14px;z-index:5;font:300 12px/1 'Cormorant Garamond',Georgia,serif;
-  letter-spacing:.14em;color:#F3F2EE;background:none;border:0;cursor:pointer;opacity:.28;padding:8px;
-  text-shadow:0 1px 6px rgba(0,0,0,.45);transition:opacity .4s}
-.pi-replay:hover{opacity:.9}
+/* "Welcome to my Mind" in Snell Roundhand (built into macOS and iOS); elsewhere the closest web script */
+.pi-hello{font-family:'Snell Roundhand','Pinyon Script',cursive;font-weight:400;letter-spacing:0;font-size:min(9.6vw,21vh);line-height:1.2}
+@media (max-aspect-ratio:142/100){.pi-hello{font-size:min(19vw,15vh)}}
+.we h2{font-family:'Snell Roundhand','Pinyon Script',cursive;font-size:min(7vw,12vh);letter-spacing:0;line-height:1.3}

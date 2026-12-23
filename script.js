@@ -503,6 +503,7 @@ function enter(i, ghostImg) {
   const aiFlow = i === 1 && gl && window.AI_LOGO;
   const ptFlow = i === 3 && gl && window.PT_LOGO;                              // II - extaeasy: milk page torn out from under the cloth
   const tl = gsap.timeline({ onComplete: () => (PAGES ? openPage(i) : bhFlow ? showBH(clone, g) : exFlow ? showEX(clone, g) : aiFlow ? showAI(clone, g) : ptFlow ? showPT(clone, g) : showPage(i, clone, g)) });
+  if (bhFlow || exFlow || aiFlow || ptFlow) tl.timeScale(0.72);
   gsap.set(stage, { transformOrigin: `${gx}px ${chest}px` });
   // the world leans in, the figure surges forward, the other things step aside
   tl.to(stage, { scale: 1.22, duration: 1.2, ease: 'power2.in' }, 0)
@@ -578,11 +579,12 @@ function enter(i, ghostImg) {
 }
 
 /* the cloth has covered the screen: melt into the page's colour, then open the page */
-function openPage(i) {
+function openPage(i, from = '#labyrinth-' + (i + 1)) {   // Back from a tab always lands in the labyrinth, at its figure
   const p = PAGES[i];
   const go = () => {
-    try { sessionStorage.setItem('fromArches', '1'); } catch (e) {}
-    history.replaceState(null, '', '#arches');                // browser Back lands on the arches, without the intro
+    try { sessionStorage.setItem('fromArches', '1'); sessionStorage.setItem('backToLab', String(i + 1)); } catch (e) {}
+    $('#hero').style.visibility = 'hidden';                     // a page kept in memory must not show the arches when it comes back
+    history.replaceState(null, '', from);                     // browser Back lands in the labyrinth
     location.href = p.url;
   };
   if (i === 0 && gl) return go();                             // white sheet with the logo = the first screen of by_herline
@@ -590,7 +592,7 @@ function openPage(i) {
   gsap.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.inOut', onComplete: go });
 }
 // a page restored from the browser cache is frozen in the middle of the transition: start it afresh
-addEventListener('pageshow', e => { if (e.persisted && PAGES) location.reload(); });
+addEventListener('pageshow', e => { if (e.persisted && PAGES) { document.documentElement.style.cssText = 'background:#000;visibility:hidden'; location.reload(); } });
 
 function showBH(clone, g) {
   bhEl.hidden = false; bhEl.scrollTop = 0;
@@ -791,6 +793,9 @@ $('#back').addEventListener('click', () => {
 /* ------------------------------------------------------------------ *
  *  Boot
  * ------------------------------------------------------------------ */
+// the labyrinth (intro.js) pulls the same cloth off its figures and opens the same pages
+window.HERLINE_CLOTH = { get gl() { return gl; }, show: [showBH, showAI, showEX, showPT], state, PAGES, openPage };
+
 async function boot() {
   const imgs = [...track.querySelectorAll('img')];
   const loaded = Promise.all(imgs.map(im => im.decode ? im.decode().catch(() => {}) : Promise.resolve()));
@@ -810,13 +815,18 @@ async function boot() {
 
 /* Intro → hero hand-over: the hero waits underneath, the intro cross-fades into it. */
 function playIntro() {
-  if (!window.PathIntro || location.hash === '#skip' || location.hash === '#arches') return;
-  const host = $('#intro');
+  if (!window.PathIntro || location.hash === '#skip') return;
+  let back = null;
+  try { back = sessionStorage.getItem('backToLab'); sessionStorage.removeItem('backToLab'); } catch (e) {}
+  const host = $('#intro'), at = back || (location.hash.match(/^#labyrinth-([1-4])$/) || [])[1];
+  if (!at && location.hash === '#arches') { window.PathIntro.idle(host, { base: 'img/' }); return; }   // no intro, only the small "start again" sign
   state.busy = true;                       // hero ignores the pointer while the intro plays
   gsap.set(marquee, { opacity: 0 });
   const intro = window.PathIntro.mount(host, {
-    base: 'img/', replay: false,
+    base: 'img/', replay: false, start: at ? 10 + 20 * at : 0,       // back from a page: in front of the same figure
     onIntroClearing() {                    // unlock as soon as the fog has mostly parted
+      const early = document.getElementById('labOnly'); if (early) early.remove();
+      $('#hero').style.visibility = '';
       state.busy = false;
       host.firstElementChild.style.pointerEvents = 'none';
       gsap.to(marquee, { opacity: 1, duration: 1.0, ease: 'power1.out' });
