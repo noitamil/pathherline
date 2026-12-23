@@ -58,3 +58,5 @@
 .pi-hello{font-family:'Snell Roundhand','Pinyon Script',cursive;font-weight:400;letter-spacing:0;font-size:min(9.6vw,21vh);line-height:1.2}
 @media (max-aspect-ratio:142/100){.pi-hello{font-size:min(19vw,15vh)}}
 .we h2{font-family:'Snell Roundhand','Pinyon Script',cursive;font-size:min(7vw,12vh);letter-spacing:0;line-height:1.3}
+/* the script's last letter leans past its box: give the box room without moving the words */
+.pi-hello span{padding:0 .3em;margin:0 -.3em}
