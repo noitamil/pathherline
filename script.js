@@ -579,12 +579,12 @@ function enter(i, ghostImg) {
 }
 
 /* the cloth has covered the screen: melt into the page's colour, then open the page */
-function openPage(i, from = '#labyrinth-' + (i + 1)) {   // Back from a tab always lands in the labyrinth, at its figure
+function openPage(i) {
   const p = PAGES[i];
   const go = () => {
     try { sessionStorage.setItem('fromArches', '1'); sessionStorage.setItem('backToLab', String(i + 1)); } catch (e) {}
     $('#hero').style.visibility = 'hidden';                     // a page kept in memory must not show the arches when it comes back
-    history.replaceState(null, '', from);                     // browser Back lands in the labyrinth
+    history.replaceState(null, '', location.pathname);       // no tail in the address; browser Back lands in the labyrinth
     location.href = p.url;
   };
   if (i === 0 && gl) return go();                             // white sheet with the logo = the first screen of by_herline
@@ -592,7 +592,7 @@ function openPage(i, from = '#labyrinth-' + (i + 1)) {   // Back from a tab alwa
   gsap.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.inOut', onComplete: go });
 }
 // a page restored from the browser cache is frozen in the middle of the transition: start it afresh
-addEventListener('pageshow', e => { if (e.persisted && PAGES) { document.documentElement.style.cssText = 'background:#000;visibility:hidden'; location.reload(); } });
+addEventListener('pageshow', e => { if (e.persisted && PAGES) { document.documentElement.style.cssText = 'background:#000;visibility:hidden'; try { sessionStorage.setItem('keepPlace', '1'); } catch (err) {} location.reload(); } });
 
 function showBH(clone, g) {
   bhEl.hidden = false; bhEl.scrollTop = 0;

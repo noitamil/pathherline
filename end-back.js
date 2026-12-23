@@ -26,10 +26,10 @@
   function go() {
     if (going) return;
     going = true;
-    try { sessionStorage.setItem('backToLab', n); } catch (e) {}
+    try { sessionStorage.setItem('backToLab', n); sessionStorage.setItem('keepPlace', '1'); } catch (e) {}
     lift(innerHeight + 140, 620);                       // past the top, so the rounded corners leave the screen
     hint.style.opacity = 0;
-    setTimeout(function () { location.replace('../#labyrinth-' + n); }, 640);
+    setTimeout(function () { location.replace('/'); }, 640);
   }
   addEventListener('wheel', function (e) {
     var now = performance.now(), fresh = now - last > 250;

@@ -17,7 +17,11 @@ if (!/^#(arches|skip)$/.test(location.hash)) ['sheet', 'cloth', 'scene', 'film0'
 </script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="intro.css?v=5">
-<script>(function () { var b; try { b = sessionStorage.getItem('backToLab'); } catch (e) {}
+<script>(function () {   // Refresh starts the site over; coming back from a tab (Back or the pull) keeps your place
+  var nav = (performance.getEntriesByType('navigation')[0] || {}).type, keep = nav === 'back_forward', b;
+  try { keep = keep || !!sessionStorage.getItem('keepPlace'); sessionStorage.removeItem('keepPlace');
+    if (!keep) sessionStorage.removeItem('backToLab'); b = sessionStorage.getItem('backToLab'); } catch (e) {}
+  if (nav === 'reload' && !keep && location.hash) history.replaceState(null, '', location.pathname + location.search);
   if (b || /^#labyrinth-/.test(location.hash)) document.head.insertAdjacentHTML('beforeend', '<style id="labOnly">body,#veil{background:#000}#hero{visibility:hidden}</style>'); })();</script>
 </head>
 <body>
@@ -227,6 +231,6 @@ if (!/^#(arches|skip)$/.test(location.hash)) ['sheet', 'cloth', 'scene', 'film0'
 <script src="logo-pt.js"></script>
 <script src="questions.js"></script>
 <script src="intro.js?v=4"></script>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
