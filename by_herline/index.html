@@ -41,7 +41,6 @@ img,video{display:block}.no{display:inline-block;font-size:.62em;translate:0 -.3
 <style>.arrive .cov img{animation:none!important}</style>
 <script>try{if(sessionStorage.getItem('fromArches')){sessionStorage.removeItem('fromArches');document.documentElement.classList.add('arrive')}}catch(e){}</script>
 </head><body>
-<a class="fx back" href="../#arches"><svg width="26" height="9" viewBox="0 0 26 9" aria-hidden="true"><path d="M26 4.5H1M5 .6 1 4.5 5 8.4" fill="none" stroke="currentColor"/></svg>back to arches</a>
 <a class="fx buy" href="https://t.me/by_herline_bot" target="_blank" rel="noopener"><span>Order bot</span></a>
 <main>
 <section class="cov" id="cov"><div class="cs" id="cs"><h1><img src="media/logo.png" width="606" height="182" alt="by herline"></h1><i></i></div></section>
@@ -85,7 +84,7 @@ $('tee').style.transform=`translate(${x-552.5*U*k}px,${y-741.5*U*k}px) scale(${k
 const v=Math.round(255*ss((p-.2)/.3));$('st').style.background=`rgb(${v},${v},${v})`;const o=1-ss((p-.06)/.12);$('film').style.opacity=$('poem').style.opacity=o;$('nm').style.opacity=ss((p-.8)/.12);
 const cr=$('cov').getBoundingClientRect(),ck=ss((-cr.top/(cr.height-H)-.12)/.5),cw=Math.round(255*(1-ck)),cs=$('cs');cs.style.background=`rgb(${cw},${cw},${cw})`;cs.style.color=cw>127?'#000':'#f3f2ee';cs.querySelector('img').style.filter=`invert(${ss((ck-.44)/.12)})`;
 const lt=y=>{for(const[i,f]of[['cov',()=>cw>127],['x',()=>v>140],['it',()=>1],['lb',()=>0],['s4',()=>y<H/2&&W>900||y<H/2&&$('s4').getBoundingClientRect().top>-W*1.2]]){const q=$(i).getBoundingClientRect();if(q.top<=y&&q.bottom>y)return f()}return 0};
-const bk=document.querySelector('.back'),by=document.querySelector('.buy');bk.classList.toggle('d',!!lt(34));by.classList.toggle('d',!!lt(H-34));by.classList.toggle('off',$('fin').getBoundingClientRect().top<H*.8);
-const d=scrollY-py;if(Math.abs(d)>4){bk.classList.toggle('off',d>0&&scrollY>H*.5);py=scrollY}};
+const bk=document.querySelector('.back'),by=document.querySelector('.buy');bk&&bk.classList.toggle('d',!!lt(34));by.classList.toggle('d',!!lt(H-34));by.classList.toggle('off',$('fin').getBoundingClientRect().top<H*.8);
+const d=scrollY-py;if(Math.abs(d)>4){bk&&bk.classList.toggle('off',d>0&&scrollY>H*.5);py=scrollY}};
 size();look();addEventListener('scroll',look,{passive:true});addEventListener('resize',()=>{size();look()});window.ready=1}
 </script></body></html>

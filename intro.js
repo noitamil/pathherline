@@ -54,7 +54,7 @@ void main(){
       <canvas class="pi-fog"></canvas>
       <div class="pi-fog-fb"></div>
       <div class="pi-frame pi-titleframe"><div class="pi-title">
-        <div class="pi-pair path"><span>P</span><span>A</span><span>T</span><span>H</span></div>
+        <div class="pi-pair path"><span>Welcome to<br class="p"> my mind</span></div>
       </div></div>
       <button class="pi-replay" type="button">replay intro</button>`;
     root.appendChild(el);
@@ -109,12 +109,12 @@ void main(){
 
     /* ---------- timeline ---------- */
     let tl = null;
-    const START_AT = 1.7;
+    const START_AT = 2.6;
     function reset() {
       gsap.set(bg, { filter: 'blur(0px)', scale: 1.0 });
       gsap.set(ghosts, { opacity: 0, filter: 'blur(16px)', y: 12 });
       gsap.set(shadows, { opacity: 0, scale: 0.9 });
-      gsap.set(pairs, { opacity: 1, filter: 'blur(0px)' });   // PA TH is there from the very first frame
+      gsap.set(pairs, { opacity: 0, filter: 'blur(4px)' });   // PA TH is there from the very first frame
       fog.density = 0; fog.clear = 1; fog.residual = 0;      // no haze: the picture is sharp from the first frame
     }
     function play() {
@@ -122,12 +122,13 @@ void main(){
       reset(); if (typeof arm === 'function') arm();
       tl = gsap.timeline({ onComplete: () => { opts.onIntroComplete && opts.onIntroComplete(); } });
       const START = START_AT;                       // PATH fades and the fog starts to part at the same moment
-      const END = 4.0;                         // PATH leaves, the figures materialise
+      const END = 4.9;                         // PATH leaves, the figures materialise
       const fade = (targets, vars, at) => tl.to(targets, vars, at);
 
       // 0–1.7  PATH simply stays, readable in the drifting fog
       // 1.7  it dissolves into the haze together with the fog parting, for good
-      fade(pairs, { opacity: 0, filter: 'blur(6px)', duration: 1.0, ease: 'sine.inOut' }, START);   // same moment the fog starts to part
+      tl.fromTo(pairs, { opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)', duration: 1.6, ease: 'sine.inOut' }, 0.2);   // surfaces quietly
+      fade(pairs, { opacity: 0, filter: 'blur(4px)', duration: 1.3, ease: 'sine.inOut' }, START);   // same moment the fog starts to part
       // 2.3–3.6  fog parts, picture sharpens, figures materialise
       fade(bg, { filter: 'blur(0px)', duration: END - START, ease: 'sine.inOut' }, START);
       fade(fog, { density: 0.0, clear: 1, duration: END - START, ease: 'sine.inOut' }, START);   // fog parts to both sides
@@ -147,6 +148,7 @@ void main(){
     function onMove(e) {
       if (sx === null) { sx = e.clientX; sy = e.clientY; return; }
       if (Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return;
+      if (tl && tl.time() < 1.6) return;          // let the words be read before a movement can dismiss them
       if (tl && tl.time() < START_AT) tl.seek(START_AT);
       removeEventListener('pointermove', onMove);
     }

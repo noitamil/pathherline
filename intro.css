@@ -28,9 +28,13 @@
 
 /* PATH title: P A in the 2nd arch, T H in the 3rd; anchored to the frame so it follows the picture */
 .pi-title{position:absolute;inset:0;pointer-events:none}
-.pi-pair{position:absolute;top:50.2%;display:flex;gap:.06em;transform:translate(-50%,-50%);
-  font:900 calc(var(--fh) * .21)/1 'Arial Black','Helvetica Neue',Arial,sans-serif;letter-spacing:.02em;
-  color:var(--milk);text-shadow:0 2px 30px rgba(20,22,18,.45);opacity:0;will-change:opacity,filter}
+.pi-pair{position:absolute;top:50%;display:flex;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;
+  font:300 5.9vw/1.6 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;
+  color:#F3F2EE;opacity:0;will-change:opacity,filter}
+.pi-pair::before{content:"";position:absolute;left:50%;top:50%;width:135%;height:420%;transform:translate(-50%,-50%);z-index:-1;
+  background:radial-gradient(closest-side,rgba(14,16,12,.5),rgba(14,16,12,.28) 50%,rgba(14,16,12,0))}
+.pi-pair br.p{display:none}
+@media (max-aspect-ratio:1/1){.pi-pair{font-size:10.6vw}.pi-pair br.p{display:inline}.pi-pair::before{height:300%}}
 .pi-pair.path{left:50%}          /* PATH written as one word, centred on the middle pillar */
 
 .pi-replay{position:fixed;right:16px;bottom:14px;z-index:5;font:300 12px/1 'Cormorant Garamond',Georgia,serif;
